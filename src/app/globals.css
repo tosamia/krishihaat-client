@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   KrishiHaat brand foundations
+   Forest #163D28 · Leaf #659447 · Harvest gold #F4B942 · Warm cream #FAF7EF
+   ========================================================================== */
+:root {
+  /* Core palette (locked by design brief) */
+  --brand-forest: #163d28;
+  --brand-forest-deep: #0e2a1b;
+  --brand-leaf: #659447;
+  --brand-leaf-deep: #4f7a35;
+  --brand-leaf-soft: #eaf1e1;
+  --brand-gold: #f4b942;
+  --brand-gold-deep: #d99e2b;
+  --brand-gold-soft: #fcefd0;
+  --brand-cream: #faf7ef;
+  --brand-cream-deep: #f3eee1;
+  --brand-white: #ffffff;
+
+  /* Supportive tones */
+  --brand-ink: #1d2a21;
+  --brand-muted: #66736a;
+  --brand-line: #e6e1d5;
+  --brand-line-strong: #d6cfbf;
+  --brand-clay: #b4552d;
+  --brand-sky: #3f6e8c;
+
+  /* shadcn semantic tokens mapped to the brand */
+  --background: var(--brand-cream);
+  --foreground: var(--brand-ink);
+  --card: var(--brand-white);
+  --card-foreground: var(--brand-ink);
+  --popover: var(--brand-white);
+  --popover-foreground: var(--brand-ink);
+  --primary: var(--brand-forest);
+  --primary-foreground: var(--brand-cream);
+  --secondary: var(--brand-leaf-soft);
+  --secondary-foreground: var(--brand-forest);
+  --muted: var(--brand-cream-deep);
+  --muted-foreground: var(--brand-muted);
+  --accent: var(--brand-gold-soft);
+  --accent-foreground: var(--brand-forest);
+  --destructive: var(--brand-clay);
+  --destructive-foreground: #ffffff;
+  --border: var(--brand-line);
+  --input: var(--brand-line-strong);
+  --ring: var(--brand-leaf);
+  --radius: 0.875rem;
+
+  --chart-1: #163d28;
+  --chart-2: #659447;
+  --chart-3: #f4b942;
+  --chart-4: #b4552d;
+  --chart-5: #3f6e8c;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--brand-ink);
+  --sidebar-primary: var(--brand-forest);
+  --sidebar-primary-foreground: var(--brand-cream);
+  --sidebar-accent: var(--brand-leaf-soft);
+  --sidebar-accent-foreground: var(--brand-forest);
+  --sidebar-border: var(--brand-line);
+  --sidebar-ring: var(--brand-leaf);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand utilities: bg-brand-forest, text-brand-gold, border-brand-line, … */
+  --color-brand-forest: var(--brand-forest);
+  --color-brand-forest-deep: var(--brand-forest-deep);
+  --color-brand-leaf: var(--brand-leaf);
+  --color-brand-leaf-deep: var(--brand-leaf-deep);
+  --color-brand-leaf-soft: var(--brand-leaf-soft);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-deep: var(--brand-gold-deep);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-cream-deep: var(--brand-cream-deep);
+  --color-brand-white: var(--brand-white);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-line: var(--brand-line);
+  --color-brand-line-strong: var(--brand-line-strong);
+  --color-brand-clay: var(--brand-clay);
+  --color-brand-sky: var(--brand-sky);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.35);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Warm-tinted depth system */
+  --shadow-soft: 0 10px 24px -16px rgb(22 61 40 / 0.28);
+  --shadow-card: 0 18px 46px -30px rgb(22 61 40 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.65);
+  --shadow-lift: 0 30px 70px -34px rgb(22 61 40 / 0.42), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --shadow-tag: 6px 8px 0 -2px rgb(22 61 40 / 0.12);
+
+  --ease-harvest: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth font-sans;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.025em;
+    color: var(--brand-forest);
+  }
+
+  ::selection {
+    background-color: var(--brand-gold);
+    color: var(--brand-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-leaf);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Brand texture & decorative helpers
+   ========================================================================== */
+
+/* Uppercase editorial label above section titles */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand-leaf-deep);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 1.6rem;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.65;
+}
+
+.eyebrow-on-dark {
+  color: var(--brand-gold);
+}
+
+/* Fine paper grain for dark forest surfaces (very subtle) */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+/* Leaf-tinted dotted field pattern */
+.field-dots {
+  background-image: radial-gradient(rgb(101 148 71 / 0.22) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Faint tilled-row lines for the footer / dark bands */
+.tilled-rows {
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgb(255 255 255 / 0.045) 0px,
+    rgb(255 255 255 / 0.045) 1px,
+    transparent 1px,
+    transparent 26px
+  );
+}
+
+/* Soft radial gleam behind hero photography */
+.hero-glow {
+  background:
+    radial-gradient(60% 55% at 72% 32%, rgb(244 185 66 / 0.28) 0%, transparent 70%),
+    radial-gradient(50% 50% at 18% 78%, rgb(101 148 71 / 0.22) 0%, transparent 72%);
+}
+
+/* Dashed "field tag" divider */
+.dashed-rule {
+  background-image: linear-gradient(to right, var(--brand-line-strong) 55%, transparent 0%);
+  background-size: 12px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
+}
+
+/* Warm image vignette for text legibility over photography */
+.photo-vignette {
+  background: linear-gradient(
+    to top,
+    rgb(14 42 27 / 0.82) 0%,
+    rgb(14 42 27 / 0.28) 48%,
+    rgb(14 42 27 / 0) 100%
+  );
+}
