@@ -20,3 +20,107 @@ export interface HealthReport {
 }
 
 export type HealthResponse = ApiSuccess<HealthReport>;
+
+/** Official crop categories (shared by crops and harvest batches). */
+export const CROP_CATEGORIES = [
+  "Fruit",
+  "Vegetable",
+  "Rice & Grain",
+  "Fish",
+  "Honey & Dairy",
+  "Spice",
+] as const;
+
+export type CropCategory = (typeof CROP_CATEGORIES)[number];
+
+export type BatchStatus = "open" | "dispatched" | "delivered" | "cancelled";
+
+/** Serialized harvest batch returned by GET /api/batches and /api/batches/:id. */
+export interface Batch {
+  id: string;
+  cropId: string;
+  cropName: string;
+  category: CropCategory;
+  title: string;
+  description: string;
+  image: string;
+  district: string;
+  harvestDate: string;
+  totalKg: number;
+  availableKg: number;
+  soldKg: number;
+  isSoldOut: boolean;
+  pricePerKg: number;
+  minOrderKg: number;
+  deliveryCharge: number;
+  status: BatchStatus;
+  operatorName: string;
+  operatorEmail: string;
+  farmName: string;
+  createdAt: string;
+}
+
+/** GET /api/batches response data (Challenge 1 + Challenge 3). */
+export interface BatchListData {
+  batches: Batch[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+/** GET /api/batches/latest response data. */
+export interface LatestBatchesData {
+  batches: Batch[];
+}
+
+export type BatchSort = "price-asc" | "price-desc" | "harvest-soonest";
+
+export const BATCH_SORT_OPTIONS: { value: BatchSort; label: string }[] = [
+  { value: "harvest-soonest", label: "Harvest date: soonest" },
+  { value: "price-asc", label: "Price: low to high" },
+  { value: "price-desc", label: "Price: high to low" },
+];
+
+export type OrderStatus =
+  | "pending"
+  | "confirmed"
+  | "dispatched"
+  | "delivered"
+  | "failed"
+  | "cancelled";
+
+export type OrderPaymentStatus = "unpaid" | "paid" | "refund_pending";
+
+/** Serialized order returned by POST /api/orders and GET /api/orders/my. */
+export interface Order {
+  id: string;
+  batchId: string;
+  batchTitle: string;
+  cropName: string;
+  image: string;
+  harvestDate: string;
+  operatorEmail: string;
+  farmName: string;
+  buyerName: string;
+  buyerEmail: string;
+  buyerPhone: string;
+  deliveryAddress: string;
+  deliveryDistrict: string;
+  quantityKg: number;
+  pricePerKg: number;
+  deliveryCharge: number;
+  totalAmount: number;
+  status: OrderStatus;
+  paymentStatus: OrderPaymentStatus;
+  tranId: string;
+  createdAt: string;
+}
+
+export interface CreateOrderInput {
+  batchId: string;
+  quantityKg: number;
+  buyerPhone: string;
+  deliveryAddress: string;
+  deliveryDistrict: string;
+}
