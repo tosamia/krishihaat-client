@@ -5,9 +5,11 @@ import { AuthProvider } from "@/components/providers/auth-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { SITE_CONFIG } from "@/constants/site";
 import "./globals.css";
+import "./harvest.css";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });

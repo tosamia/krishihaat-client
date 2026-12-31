@@ -39,3 +39,7 @@ photography and do not depict specific KrishiHaat farms.
 
 Future farmer-uploaded crop photos (Phase 03/04 dashboards) are hosted on ImgBB (`i.ibb.co`) and
 are not stored in this folder.
+
+## Harvest campaign
+
+The field landscape, bamboo basket floating produce, orchard mangoes, spinach, fish and dried chillies in harvest/ are original AI-generated website artwork, optimized as WebP. They illustrate the marketplace and do not represent individual sellers.

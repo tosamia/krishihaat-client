@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -71,16 +71,16 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
+        "market-header fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
         solid
           ? "border-b border-brand-line/80 bg-brand-cream/90 shadow-[0_12px_32px_-26px_rgba(22,61,40,0.55)] backdrop-blur-xl"
-          : "border-b border-transparent bg-brand-cream/55 backdrop-blur-sm",
+          : "border-b border-transparent bg-brand-cream",
       )}
     >
       <Container className="flex h-[4.5rem] items-center justify-between gap-4">
         <Logo />
 
-        <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {SITE_CONFIG.nav.map((item) => (
             <Link
               key={item.href}
@@ -91,7 +91,7 @@ export function SiteHeader() {
                 "rounded-full px-3.5 py-2 text-sm font-medium transition-colors xl:px-4",
                 isActive(item.href)
                   ? "bg-brand-leaf-soft text-brand-forest-deep"
-                  : "text-brand-forest/80 hover:bg-brand-leaf-soft/70 hover:text-brand-forest",
+                  : "text-brand-forest hover:bg-brand-leaf-soft/70 hover:text-brand-forest",
               )}
             >
               {item.label}
@@ -100,14 +100,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-            <ThemeToggle />
+          <ThemeToggle />
           {!loading && !user && (
             <div className="hidden items-center gap-2 sm:flex">
               <Button asChild variant="ghost" size="sm" className="rounded-full px-4">
                 <Link href="/login">Login</Link>
               </Button>
               <Button asChild size="sm" className="rounded-full px-4">
-                <Link href="/register">Register</Link>
+                <Link href="/register">Register <ArrowUpRight aria-hidden /></Link>
               </Button>
             </div>
           )}

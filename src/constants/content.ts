@@ -22,23 +22,23 @@ export interface TrustPoint {
 export const TRUST_POINTS: readonly TrustPoint[] = [
   {
     icon: HandCoins,
-    title: "Farm-direct pricing",
-    description: "No middle chain between the grower and your kitchen.",
+    title: "Direct from farms",
+    description: "Prices set by the growers.",
   },
   {
     icon: CalendarClock,
-    title: "Harvest-window fresh",
-    description: "Produce is picked for confirmed pre-orders, not for shelves.",
+    title: "Picked to order",
+    description: "Reserve before harvest day.",
   },
   {
     icon: ShieldCheck,
-    title: "Secure BDT checkout",
-    description: "Payments handled through SSLCommerz sandbox checkout.",
+    title: "Secure checkout",
+    description: "Pay in BDT via SSLCommerz.",
   },
   {
     icon: MapPinned,
-    title: "Field-to-door traceability",
-    description: "Every order remembers its farm, batch and harvest date.",
+    title: "Track your harvest",
+    description: "Follow each batch to your door.",
   },
 ];
 

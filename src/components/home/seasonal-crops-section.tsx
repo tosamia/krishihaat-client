@@ -19,14 +19,14 @@ const CROP_TILES: readonly CropTile[] = [
     category: "Fruit",
     title: "Orchard fruit",
     examples: "Himsagar mango, guava, litchi, banana",
-    image: "/images/crops/mango.jpg",
-    alt: "A pile of ripe yellow and green mangoes",
+    image: "/images/harvest/mango.webp",
+    alt: "Yellow and green mangoes in a woven basket",
   },
   {
     category: "Vegetable",
     title: "Field vegetables",
     examples: "Tomato, potato, greens, gourds, cauliflower",
-    image: "/images/crops/greens.jpg",
+    image: "/images/harvest/greens.webp",
     alt: "Freshly harvested green leafy vegetables",
   },
   {
@@ -40,7 +40,7 @@ const CROP_TILES: readonly CropTile[] = [
     category: "Fish",
     title: "Freshwater fish",
     examples: "Rohu, hilsa, tilapia, pangash",
-    image: "/images/crops/fish.jpg",
+    image: "/images/harvest/fish.webp",
     alt: "Fresh whole fish arranged over crushed ice at a market",
   },
   {
@@ -54,8 +54,8 @@ const CROP_TILES: readonly CropTile[] = [
     category: "Spice",
     title: "Spices",
     examples: "Turmeric, dried chilli, cumin, black pepper",
-    image: "/images/crops/spices.jpg",
-    alt: "Bowls of colourful spices at a South Asian market",
+    image: "/images/harvest/spices.webp",
+    alt: "Sun-dried red chillies in a clay bowl",
   },
 ];
 
@@ -76,12 +76,12 @@ export function SeasonalCropsSection() {
           <SectionHeading
             align="center"
             eyebrow="Crops in season"
-            title={<span id="crops-in-season-title">Find your harvest by what you love to cook.</span>}
+            title={<span id="crops-in-season-title">Shop by <em>crop.</em></span>}
             description="From mango orchards in Rajshahi to honey from the Sundarbans, jump straight into the category you are looking for."
           />
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-5">
+        <div className="crop-mosaic mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-5">
           {CROP_TILES.map((tile, index) => (
             <Reveal key={tile.category} delay={Math.min(index, 5) * 0.06} className="h-full">
               <Link
@@ -93,7 +93,7 @@ export function SeasonalCropsSection() {
                   src={tile.image}
                   alt={tile.alt}
                   fill
-                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
+                  sizes="(min-width: 1024px) 54vw, (min-width: 640px) 46vw, 92vw"
                   className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
                 />
                 <div

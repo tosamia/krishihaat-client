@@ -115,7 +115,7 @@ export function BatchesExplorer() {
   const loading = current === null;
   const resultsTopRef = useRef<HTMLDivElement>(null);
   const lastPushedSearch = useRef(search);
-  const skipNextScroll = useRef(true);
+  const previousPage = useRef(page);
 
   // Keep the text field in sync when the URL changes from back/forward/clear.
   useEffect(() => {
@@ -182,11 +182,12 @@ export function BatchesExplorer() {
 
   // Scroll back to the results when the page number changes.
   useEffect(() => {
-    if (skipNextScroll.current) {
-      skipNextScroll.current = false;
-      return;
-    }
-    resultsTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (previousPage.current === page) return;
+    previousPage.current = page;
+    resultsTopRef.current?.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
   }, [page]);
 
   const hasActiveFilters = Boolean(search || category || district || sort !== DEFAULT_SORT);
@@ -211,7 +212,7 @@ export function BatchesExplorer() {
   return (
     <>
       {/* Page header */}
-      <section className="relative isolate overflow-hidden border-b border-brand-line/70 bg-brand-cream-deep/50 pt-12 pb-10 sm:pt-16 sm:pb-12">
+      <section className="market-cover relative isolate overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20">
         <div
           aria-hidden
           className="field-dots pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]"
@@ -221,11 +222,10 @@ export function BatchesExplorer() {
           <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <h1 className="font-display text-[2.2rem] leading-[1.06] font-semibold tracking-[-0.03em] text-brand-forest sm:text-[2.9rem]">
-                Harvests open for pre-order.
+                The harvest <em>market.</em>
               </h1>
               <p className="mt-4 text-base leading-relaxed text-brand-muted sm:text-[1.05rem]">
-                Search by harvest title or crop, filter by category and district, and compare
-                price per kilogram, harvest date and remaining stock.
+                Choose a crop, compare farm prices and reserve your share before harvest.
               </p>
             </div>
             <div className="flex items-center gap-2.5 rounded-2xl border border-brand-line bg-white/80 px-4 py-3 text-sm text-brand-muted shadow-soft">
@@ -237,7 +237,7 @@ export function BatchesExplorer() {
                   Verified farms only
                 </span>
                 <span className="block text-[0.82rem] font-medium text-brand-forest">
-                  Every batch is admin-approved
+                  Farmer groups verified by KrishiHaat
                 </span>
               </span>
             </div>
@@ -245,7 +245,7 @@ export function BatchesExplorer() {
         </Container>
       </section>
 
-      <section className="relative py-10 sm:py-12" aria-label="Harvest batch results">
+      <section className="market-results relative -mt-8 pb-14" aria-label="Harvest batch results">
         <Container>
           {/* Filter bar */}
           <form

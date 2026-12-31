@@ -1,3 +1,6 @@
+"use client";
+
+import { useDepth } from "@/hooks/use-depth";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, MapPin, Sprout, Warehouse } from "lucide-react";
@@ -20,6 +23,7 @@ interface BatchCardProps {
  * district, harvest date, price/kg, available kg, farm name and View Details.
  */
 export function BatchCard({ batch, priority = false, className }: BatchCardProps) {
+  const depth = useDepth();
   const image = resolveBatchImage(batch);
   const soldOut = batch.isSoldOut || batch.availableKg <= 0;
   const soldPercent = Math.min(
@@ -30,13 +34,14 @@ export function BatchCard({ batch, priority = false, className }: BatchCardProps
 
   return (
     <article
+      {...depth}
       data-testid="batch-card"
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[1.9rem] border border-brand-line bg-white shadow-card transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-brand-leaf/40 hover:shadow-lift motion-reduce:transform-none",
+        "harvest-card group relative flex h-full flex-col overflow-hidden rounded-[1.55rem] border border-brand-line bg-white shadow-card transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-brand-leaf/40 hover:shadow-lift motion-reduce:transform-none",
         className,
       )}
     >
-      <div className="relative m-2.5 mb-0 overflow-hidden rounded-[1.45rem] bg-brand-cream-deep">
+      <div className="relative overflow-hidden bg-brand-cream-deep">
         <div className="relative aspect-[16/10]">
           <Image
             src={image}
@@ -51,7 +56,7 @@ export function BatchCard({ batch, priority = false, className }: BatchCardProps
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-brand-forest-deep/75 via-brand-forest-deep/5 to-brand-forest-deep/20"
+            className="absolute inset-0 bg-gradient-to-t from-brand-forest-deep/95 via-brand-forest-deep/5 to-brand-forest-deep/20"
           />
 
           <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
@@ -77,11 +82,11 @@ export function BatchCard({ batch, priority = false, className }: BatchCardProps
           </div>
 
           <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 text-[0.72rem] font-semibold text-brand-paper">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-brand-forest-deep/45 px-3 py-1.5 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 px-1.5 py-1 text-[0.8rem]">
               <MapPin aria-hidden className="size-3.5 text-brand-gold" />
               {batch.district}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-brand-forest-deep/45 px-3 py-1.5 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 px-1.5 py-1 text-[0.8rem]">
               <CalendarDays aria-hidden className="size-3.5 text-brand-gold" />
               {formatHarvestDate(batch.harvestDate)}
             </span>
@@ -98,7 +103,7 @@ export function BatchCard({ batch, priority = false, className }: BatchCardProps
           </span>
         </p>
 
-        <h3 className="mt-2 line-clamp-2 min-h-[2.6rem] font-display text-[1.35rem] leading-[1.16] font-semibold tracking-[-0.02em] text-brand-forest">
+        <h3 className="mt-2 line-clamp-2 min-h-[2.32em] font-display text-[1.62rem] leading-[1.16] font-semibold tracking-[-0.02em] text-brand-forest">
           <Link
             href={`/batches/${batch.id}`}
             className="rounded-sm outline-none after:absolute after:inset-0 focus-visible:underline"
@@ -107,21 +112,21 @@ export function BatchCard({ batch, priority = false, className }: BatchCardProps
           </Link>
         </h3>
 
-        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-          <div className="rounded-2xl border border-brand-line bg-brand-cream/60 px-3.5 py-2.5">
+        <div className="mt-3.5 grid grid-cols-2 gap-2.5 border-t border-brand-line pt-3">
+          <div className="py-1">
             <p className="text-[0.62rem] font-semibold tracking-[0.14em] text-brand-muted uppercase">
               Price per kg
             </p>
-            <p className="mt-0.5 font-display text-[1.2rem] leading-none font-semibold text-brand-forest">
+            <p className="mt-0.5 font-display text-[1.48rem] leading-none font-semibold text-brand-forest">
               {formatBdt(batch.pricePerKg)}
             </p>
           </div>
-          <div className="rounded-2xl border border-brand-line bg-brand-cream/60 px-3.5 py-2.5">
+          <div className="py-1">
             <p className="flex items-center gap-1 text-[0.62rem] font-semibold tracking-[0.14em] text-brand-muted uppercase">
               <Warehouse aria-hidden className="size-3" />
               Available
             </p>
-            <p className="mt-0.5 font-display text-[1.2rem] leading-none font-semibold text-brand-forest">
+            <p className="mt-0.5 font-display text-[1.48rem] leading-none font-semibold text-brand-forest">
               {formatKg(batch.availableKg)}
             </p>
           </div>
@@ -164,7 +169,7 @@ export function BatchCard({ batch, priority = false, className }: BatchCardProps
             asChild
             variant={soldOut ? "outline" : "default"}
             size="sm"
-            className="relative z-10 rounded-full px-4"
+            className="relative z-10 rounded-full px-5"
           >
             <Link href={`/batches/${batch.id}`}>
               View Details

@@ -9,21 +9,21 @@
    ========================================================================== */
 :root {
   /* Core palette (locked by design brief) */
-  --brand-forest: #163d28;
+  --brand-forest: #153c26;
   --brand-forest-deep: #0e2a1b;
-  --brand-leaf: #659447;
-  --brand-leaf-deep: #4f7a35;
+  --brand-leaf: #518035;
+  --brand-leaf-deep: #436f2c;
   --brand-leaf-soft: #eaf1e1;
-  --brand-gold: #f4b942;
+  --brand-gold: #ffcf64;
   --brand-gold-deep: #d99e2b;
   --brand-gold-soft: #fcefd0;
-  --brand-cream: #faf7ef;
+  --brand-cream: #faf8ef;
   --brand-cream-deep: #f3eee1;
   --brand-white: #ffffff;
 
   /* Supportive tones */
   --brand-ink: #1d2a21;
-  --brand-muted: #66736a;
+  --brand-muted: #57665a;
   --brand-line: #e6e1d5;
   --brand-line-strong: #d6cfbf;
   --brand-clay: #b4552d;
@@ -70,6 +70,8 @@
 .dark {
   color-scheme: dark;
   --heading: var(--brand-ink);
+  --shadow-card: 0 14px 34px -22px #000a;
+  --shadow-lift: 0 20px 40px -20px #000b;
   --brand-cream: #101e18;
   --brand-cream-deep: #21382e;
   --brand-white: #192c24;

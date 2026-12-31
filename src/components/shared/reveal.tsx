@@ -23,9 +23,6 @@ interface RevealProps {
 export function Reveal({ children, className, delay = 0, y = 24, once = true }: RevealProps) {
   const reduceMotion = useReducedMotion();
 
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
 
   return (
     <motion.div
@@ -34,7 +31,7 @@ export function Reveal({ children, className, delay = 0, y = 24, once = true }: 
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-70px" }}
-      transition={{ duration: 0.7, delay, ease: HARVEST_EASE }}
+      transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : delay, ease: HARVEST_EASE }}
     >
       {children}
     </motion.div>

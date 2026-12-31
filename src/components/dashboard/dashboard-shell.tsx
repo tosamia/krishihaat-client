@@ -124,7 +124,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     !user.isVerified;
 
   const sidebarContent = (
-    <div className="flex h-full flex-col">
+    <div className="dashboard-rail flex h-full flex-col">
       <div className="flex h-[4.5rem] items-center justify-between border-b border-brand-line px-4">
         <Link href="/" className="flex items-center gap-2 text-brand-forest" aria-label="KrishiHaat home">
           <span className="flex size-9 items-center justify-center rounded-xl bg-brand-forest text-brand-gold">
@@ -208,7 +208,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
       {!collapsed && (
         <div className="border-t border-brand-line p-3">
-          <div className="rounded-2xl bg-brand-cream/80 p-3">
+          <div className="workspace-note rounded-2xl p-4">
             <p className="text-xs font-semibold text-brand-forest">{ROLE_LABELS[user.role]} workspace</p>
             <p className="mt-1 text-xs leading-relaxed text-brand-muted">
               {user.role === "user" && "Track your pre-orders and payments."}
@@ -224,7 +224,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const sidebarWidth = collapsed ? "lg:w-[5.25rem]" : "lg:w-[16.5rem]";
 
   return (
-    <div className="flex min-h-screen w-full bg-brand-cream">
+    <div className="farm-workspace flex min-h-screen w-full bg-brand-cream">
       {/* Desktop sidebar */}
       <aside
         className={cn(
@@ -305,7 +305,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <div className="flex-1 p-4 sm:p-6 lg:p-8">
+        <div className="workspace-body flex-1 p-4 sm:p-6 lg:p-8">
           {addBatchBlocked ? (
             <div className="mx-auto max-w-2xl rounded-[1.75rem] border border-brand-gold/60 bg-brand-gold-soft/60 p-6 shadow-soft sm:p-8">
               <div className="flex items-start gap-3">

@@ -1,5 +1,6 @@
 "use client";
 
+import { HarvestCounts } from "./harvest-counts";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, RefreshCw, Sprout } from "lucide-react";
@@ -58,9 +59,9 @@ export function LatestBatchesSection() {
             <SectionHeading
               eyebrow="Open harvest batches"
               title={
-                <span id="open-batches-title">This week&rsquo;s harvests, ready to reserve.</span>
+                <span id="open-batches-title">Fresh on the <em>market.</em></span>
               }
-              description="Fresh listings from verified farmer groups. Every batch shows its harvest date, price per kg and exactly how much is still available."
+              description="Explore the latest harvests available to pre-order."
             />
           </Reveal>
           <Reveal delay={0.1} className="shrink-0">
@@ -139,12 +140,13 @@ export function LatestBatchesSection() {
             >
               {current.batches.map((batch, index) => (
                 <Reveal key={batch.id} delay={Math.min(index, 5) * 0.06} className="h-full">
-                  <BatchCard batch={batch} priority={index < 3} />
+                  <BatchCard batch={batch} />
                 </Reveal>
               ))}
             </div>
           )}
         </div>
+        {current?.status === "ready" && <HarvestCounts batches={current.batches} />}
       </Container>
     </section>
   );

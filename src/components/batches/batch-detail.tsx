@@ -291,7 +291,7 @@ export function BatchDetail() {
         </nav>
 
         {/* Title block */}
-        <header className="mt-6">
+        <header className="harvest-title mt-6">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="harvest">
               <Sprout aria-hidden />
@@ -337,8 +337,8 @@ export function BatchDetail() {
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start lg:gap-10">
           {/* Left: photography, story, facts, inventory, operator */}
           <div className="min-w-0 space-y-6">
-            <div className="relative overflow-hidden rounded-[2rem] border-[6px] border-white bg-brand-cream-deep shadow-lift">
-              <div className="relative aspect-[16/10]">
+            <div className="relative overflow-hidden detail-photo rounded-[2rem] bg-brand-cream-deep shadow-lift">
+              <div className="relative aspect-[5/4]">
                 <Image
                   src={image}
                   alt={`${batch.title} — ${batch.cropName} from ${farmLabel}`}
@@ -537,7 +537,7 @@ export function BatchDetail() {
           </div>
 
           {/* Right: pre-order or checkout hand-off */}
-          <div ref={purchaseRef} className="scroll-mt-28 lg:sticky lg:top-24">
+          <div ref={purchaseRef} className="order-column scroll-mt-28 lg:sticky lg:top-24">
             {activeOrder ? (
               <CheckoutPanel
                 key={activeOrder.id}

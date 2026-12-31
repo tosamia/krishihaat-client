@@ -27,7 +27,7 @@ export function SectionHeading({
       <span className={cn("eyebrow", onDark && "eyebrow-on-dark")}>{eyebrow}</span>
       <h2
         className={cn(
-          "mt-4 max-w-2xl font-display text-[2rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:text-[2.5rem] lg:text-[2.9rem]",
+          "mt-4 max-w-2xl font-display text-[2rem] leading-[1.08] font-medium tracking-[-0.048em] text-balance sm:text-[2.9rem] lg:text-[3.55rem]",
           onDark ? "text-brand-paper" : "text-brand-forest",
           centered && "mx-auto",
         )}

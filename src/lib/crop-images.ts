@@ -6,12 +6,12 @@ import type { Batch } from "@/types/api";
  * local photograph so cards never render broken imagery.
  */
 const CATEGORY_IMAGES: Record<string, string> = {
-  Fruit: "/images/crops/mango.jpg",
+  Fruit: "/images/harvest/mango.webp",
   Vegetable: "/images/vine-tomatoes.jpg",
   "Rice & Grain": "/images/crops/rice.jpg",
-  Fish: "/images/crops/fish.jpg",
+  Fish: "/images/harvest/fish.webp",
   "Honey & Dairy": "/images/crops/honey.jpg",
-  Spice: "/images/crops/spices.jpg",
+  Spice: "/images/harvest/spices.webp",
 };
 
 const REMOTE_IMAGE_HOSTS = new Set(["i.ibb.co", "ibb.co"]);
@@ -43,15 +43,15 @@ function vegetableImageFor(text: string): string {
     lower.includes("lau") ||
     lower.includes("gourd")
   ) {
-    return "/images/crops/greens.jpg";
+    return "/images/harvest/greens.webp";
   }
   return "/images/hero-vegetable-baskets.jpg";
 }
 
 function fruitImageFor(text: string): string {
   const lower = text.toLowerCase();
-  if (lower.includes("mango") || lower.includes("aam")) return "/images/crops/mango.jpg";
-  return "/images/crops/mango.jpg";
+  if (lower.includes("mango") || lower.includes("aam")) return "/images/harvest/mango.webp";
+  return "/images/harvest/mango.webp";
 }
 
 /** Category/crop aware local fallback photograph. */
@@ -85,24 +85,24 @@ export function imageForCategory(category: string): string {
 export function fallbackCropImage(cropName: string): string {
   const text = cropName.toLowerCase();
   if (/(mango|aam|lychee|litchu|guava|peyara|jackfruit|kathal|banana|kola|papaya|pineapple|watermelon|fruit)/.test(text)) {
-    return "/images/crops/mango.jpg";
+    return "/images/harvest/mango.webp";
   }
   if (/(rice|paddy|dhan|chinigura|miniket|atop|balam|wheat|grain|dal|lentil)/.test(text)) {
     return "/images/crops/rice.jpg";
   }
   if (/(fish|rui|ilish|hilsha|catla|magur|tilapia|prawn|shrimp|pangash|koi)/.test(text)) {
-    return "/images/crops/fish.jpg";
+    return "/images/harvest/fish.webp";
   }
   if (/(honey|milk|dairy|ghee|butter|mishti|sweet|curd|dahi)/.test(text)) {
     return "/images/crops/honey.jpg";
   }
   if (/(spice|chili|chilli|turmeric|holud|cumin|jeera|coriander|dhonia|ginger|ada|garlic|rosun|cardamom|elach|cinnamon|clove|mustard|morich)/.test(text)) {
-    return "/images/crops/spices.jpg";
+    return "/images/harvest/spices.webp";
   }
   if (/(potato|aloo)/.test(text)) return "/images/fresh-potatoes.jpg";
   if (/(tomato)/.test(text)) return "/images/vine-tomatoes.jpg";
   if (/(spinach|leaf|greens|shaak|shak|palong|lau|gourd|brinjal|begun|okra|bhendi|bean|cabbage|cauliflower|carrot|pumpkin|cucumber|vegetable)/.test(text)) {
-    return "/images/crops/greens.jpg";
+    return "/images/harvest/greens.webp";
   }
   return "/images/hero-vegetable-baskets.jpg";
 }

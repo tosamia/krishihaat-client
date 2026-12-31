@@ -13,8 +13,8 @@ export function HowItWorksSection() {
           <Reveal>
             <SectionHeading
               eyebrow="How it works"
-              title="Four steps from soil to supper."
-              description="No auctions, no mystery middlemen. Just a clear promise between the farmer group that grows your food and the people who eat it."
+              title={<>From soil <em>to supper.</em></>}
+              description="Four steps to reserve your share of a harvest."
             />
           </Reveal>
 
@@ -48,11 +48,11 @@ export function HowItWorksSection() {
           </Reveal>
         </div>
 
-        <ol className="flex flex-col justify-center gap-4 sm:gap-5">
+        <ol className="steps-grid grid content-center gap-4 sm:grid-cols-2">
           {HOW_IT_WORKS_STEPS.map((step, index) => (
             <li key={step.number}>
-              <Reveal delay={index * 0.09}>
-                <article className="group relative flex gap-4 rounded-[1.75rem] border border-brand-line bg-white p-5 shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand-leaf/35 hover:shadow-lift sm:gap-5 sm:p-7">
+              <Reveal delay={index * 0.09} className="h-full">
+                <article className="group relative flex h-full flex-col gap-4 rounded-[1.75rem] border border-brand-line bg-white p-5 shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand-leaf/35 hover:shadow-lift sm:gap-5 sm:p-7">
                   <div className="flex shrink-0 flex-col items-center gap-3">
                     <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-forest text-brand-gold shadow-soft transition-transform duration-300 group-hover:-rotate-6">
                       <step.icon aria-hidden className="size-5" />
