@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, CalendarClock, Leaf, ShieldCheck, Sprout } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CalendarClock, Leaf, ShieldCheck, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { HARVEST_EASE } from "@/lib/motion";
@@ -20,7 +21,7 @@ const WINDOW_STEPS = [
   { label: "Delivered", className: "bg-brand-line" },
 ] as const;
 
-/** Landing hero: editorial headline + layered agricultural photography. */
+/** Landing hero: editorial headline, official CTAs and layered agricultural photography. */
 export function HeroSection() {
   const reduceMotion = useReducedMotion();
 
@@ -34,7 +35,10 @@ export function HeroSection() {
         };
 
   return (
-    <section id="top" className="relative isolate overflow-hidden pt-28 pb-12 sm:pt-32 lg:pt-40 lg:pb-16">
+    <section
+      id="top"
+      className="relative isolate overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20"
+    >
       <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 -z-10" />
       <div
         aria-hidden
@@ -45,50 +49,71 @@ export function HeroSection() {
         {/* Copy */}
         <div>
           <motion.span
-            {...entrance(0.05)} data-reveal=""
+            {...entrance(0.05)}
+            data-reveal=""
             className="inline-flex items-center gap-2.5 rounded-full border border-brand-leaf/25 bg-white/75 py-1.5 pr-4 pl-3 text-[0.7rem] font-semibold tracking-[0.13em] text-brand-forest uppercase shadow-soft"
           >
             <span className="relative flex size-2" aria-hidden>
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-leaf opacity-60" />
               <span className="relative inline-flex size-2 rounded-full bg-brand-leaf" />
             </span>
-            Now sowing · First harvest season
+            Pre-orders open · This season&rsquo;s harvest
           </motion.span>
 
           <motion.h1
-            {...entrance(0.12)} data-reveal=""
-            className="mt-6 font-display text-[2.7rem] leading-[1.02] font-semibold tracking-[-0.035em] text-brand-forest sm:text-[3.6rem] lg:text-[4.35rem]"
+            {...entrance(0.12)}
+            data-reveal=""
+            className="mt-6 font-display text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.035em] text-brand-forest sm:text-[3.5rem] lg:text-[4.2rem]"
           >
-            Pre-order <span className="text-brand-leaf-deep italic">tomorrow&rsquo;s</span> harvest,
-            today.
+            Pre-order <span className="text-brand-leaf-deep italic">this season&rsquo;s</span>{" "}
+            harvest, straight from the farm.
           </motion.h1>
 
           <motion.p
-            {...entrance(0.2)} data-reveal=""
+            {...entrance(0.2)}
+            data-reveal=""
             className="mt-6 max-w-xl text-base leading-[1.75] text-brand-muted sm:text-[1.075rem]"
           >
-            KrishiHaat connects your kitchen directly to the farm. Reserve seasonal produce
-            before it is harvested, lock a fair price, and follow it from the soil to your
+            Verified farmer groups list an upcoming harvest before it is picked. Reserve your
+            kilograms at a locked BDT price, pay securely, and follow it from the soil to your
             doorstep.
           </motion.p>
 
-          <motion.div {...entrance(0.28)} data-reveal="" className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div
+            {...entrance(0.28)}
+            data-reveal=""
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
             <Button asChild size="lg" className="rounded-full px-6">
-              <a href="#how-it-works">
-                See how it works
-                <ArrowDown aria-hidden className="transition-transform duration-300 group-hover/button:translate-y-0.5" />
-              </a>
+              <Link href="/batches">
+                Browse Harvests
+                <ArrowUpRight
+                  aria-hidden
+                  className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
+                />
+              </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full px-6">
-              <a href="#for-farmers">
+              <Link href="/register">
                 <Sprout aria-hidden className="text-brand-leaf-deep" />
-                I&rsquo;m a farmer
-              </a>
+                Sell Your Harvest
+              </Link>
             </Button>
           </motion.div>
 
+          <motion.div {...entrance(0.32)} data-reveal="" className="mt-5">
+            <a
+              href="#how-it-works"
+              className="inline-flex items-center gap-2 rounded-full px-1 text-sm font-semibold text-brand-leaf-deep underline-offset-4 transition-colors hover:text-brand-forest hover:underline"
+            >
+              See how pre-ordering works
+              <ArrowDown aria-hidden className="size-4" />
+            </a>
+          </motion.div>
+
           <motion.dl
-            {...entrance(0.36)} data-reveal=""
+            {...entrance(0.38)}
+            data-reveal=""
             className="mt-10 grid max-w-xl grid-cols-1 gap-x-8 gap-y-4 border-t border-brand-line pt-6 min-[420px]:grid-cols-3"
           >
             {MINI_FACTS.map((fact) => (
@@ -106,7 +131,8 @@ export function HeroSection() {
 
         {/* Layered photography */}
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 26 }} data-reveal=""
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 26 }}
+          data-reveal=""
           animate={reduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.95, delay: 0.15, ease: HARVEST_EASE }}
           className="relative mx-auto w-full max-w-[520px] px-1 sm:px-4 lg:px-2"
@@ -126,7 +152,10 @@ export function HeroSection() {
               sizes="(min-width: 1024px) 500px, (min-width: 640px) 70vw, 92vw"
               className="object-cover"
             />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-forest-deep/70 via-brand-forest-deep/5 to-transparent" />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-t from-brand-forest-deep/70 via-brand-forest-deep/5 to-transparent"
+            />
 
             <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-brand-forest-deep/55 px-4 py-3 text-brand-cream backdrop-blur-md sm:inset-x-5 sm:bottom-5">
               <div>
@@ -134,7 +163,7 @@ export function HeroSection() {
                   Field note
                 </p>
                 <p className="mt-1 font-display text-[1.05rem] leading-snug font-medium">
-                  Winter baskets are being planned
+                  New harvests are listed every week
                 </p>
               </div>
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-gold text-brand-forest">
@@ -145,7 +174,8 @@ export function HeroSection() {
 
           {/* Floating pre-order window card */}
           <motion.div
-            animate={reduceMotion ? undefined : { y: [0, -7, 0] }} data-reveal=""
+            animate={reduceMotion ? undefined : { y: [0, -7, 0] }}
+            data-reveal=""
             transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
             className="absolute top-8 -left-1 hidden w-[212px] rounded-2xl border border-brand-line bg-white/95 p-4 shadow-lift backdrop-blur sm:block lg:-left-9"
           >
@@ -168,7 +198,8 @@ export function HeroSection() {
 
           {/* Floating payment trust card */}
           <motion.div
-            animate={reduceMotion ? undefined : { y: [0, 6, 0] }} data-reveal=""
+            animate={reduceMotion ? undefined : { y: [0, 6, 0] }}
+            data-reveal=""
             transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
             className="absolute -right-1 -bottom-6 hidden w-[204px] rounded-2xl border border-brand-line bg-white p-4 shadow-lift lg:-right-8 lg:block"
           >

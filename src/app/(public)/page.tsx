@@ -3,7 +3,9 @@ import {
   CtaSection,
   HeroSection,
   HowItWorksSection,
+  LatestBatchesSection,
   PillarsSection,
+  SeasonalCropsSection,
   TrustStrip,
 } from "@/components/home";
 
@@ -12,7 +14,9 @@ export default function HomePage() {
     <>
       <HeroSection />
       <TrustStrip />
+      <LatestBatchesSection />
       <HowItWorksSection />
+      <SeasonalCropsSection />
       <AudienceSection />
       <PillarsSection />
       <CtaSection />

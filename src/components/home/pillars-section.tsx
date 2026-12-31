@@ -13,7 +13,7 @@ export function PillarsSection() {
             align="center"
             eyebrow="Built for trust"
             title="Good food needs good groundwork."
-            description="Four promises sit underneath every KrishiHaat pre-order. They are being built carefully, phase by phase, before anything goes on sale."
+            description="Four promises sit underneath every KrishiHaat pre-order, from the moment a farmer lists a batch to the day it reaches your door."
           />
         </Reveal>
 
@@ -49,8 +49,9 @@ export function PillarsSection() {
 
         <Reveal delay={0.15}>
           <p className="mx-auto mt-9 max-w-xl text-center text-xs leading-relaxed text-brand-muted">
-            KrishiHaat is in its foundation phase. Accounts, the harvest marketplace, checkout
-            and advisory are rolling out next — nothing here is a live transaction yet.
+            Accounts, verified operator onboarding and the live harvest marketplace are open.
+            Online payment through SSLCommerz sandbox and the Gemini harvest assistant are next
+            in line.
           </p>
         </Reveal>
       </Container>
