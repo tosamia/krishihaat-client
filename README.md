@@ -4,11 +4,28 @@ Web client for **KrishiHaat** — Assignment 10, Category 0008, Farm-to-Home Har
 
 Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + shadcn/ui conventions + Framer Motion + Lucide + React Hook Form + Zod + Sonner + Recharts + BetterAuth client.
 
-## Production preparation
+## Live application
 
-The live URL and examiner credentials are pending deployment. Configure the two public origins in deploy/production.env.example before building on Vercel. Use the matching API origin without /api for BetterAuth and with /api for marketplace requests. Register this site's exact HTTPS origin on the API. vercel.json selects the Next.js build. Never copy server keys or demo passwords into this repo.
+- [KrishiHaat marketplace](https://krishihaat-client-7rmu.vercel.app/)
+- [Sign in](https://krishihaat-client-7rmu.vercel.app/login)
+- [Production API](https://krishihaat-server-fsp2.onrender.com/api/batches) at `https://krishihaat-server-fsp2.onrender.com/api`
+- [API health](https://krishihaat-server-fsp2.onrender.com/api/health)
+- [Client repository](https://github.com/tosamia/krishihaat-client) and [server repository](https://github.com/tosamia/krishihaat-server)
 
-The server seed prepares admin, north, south and buyer at the demo.krishihaat.test domain. North and south are verified operator accounts. Transactions marked DEMO are simulated and count toward demo analytics. Use the server README for private credential provisioning.
+## Demo accounts
+
+| Role | Email |
+| --- | --- |
+| Admin | admin@demo.krishihaat.test |
+| Verified operator, Padma Growers Cooperative | north@demo.krishihaat.test |
+| Verified operator, Meghna Harvest Collective | south@demo.krishihaat.test |
+| Buyer | buyer@demo.krishihaat.test |
+
+Passwords are shared privately with the examiner. Transactions marked DEMO are simulated, count toward demo analytics and involve no charge.
+
+## Deployment settings
+
+Configure the two public origins in deploy/production.env.example before building on Vercel. Use the matching API origin without /api for BetterAuth and with /api for marketplace requests. Register this site's exact HTTPS origin on the API. vercel.json selects the Next.js build. Never copy server keys or demo passwords into this repo.
 
 Run npm run lint, npm run typecheck and npm run build. The server's npm run test:readiness launches this production build with Playwright Core and temporary local accounts. It covers authenticated navigation, responsive dashboard layouts, invoices, theme persistence and role redirects.
 
