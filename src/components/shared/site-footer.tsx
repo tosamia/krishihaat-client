@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { SITE_CONFIG } from "@/constants/site";
+import { CROP_CATEGORIES } from "@/types/api";
 import { Container } from "./container";
 import { Logo } from "./logo";
 import { PlatformStatus } from "./platform-status";
 
-const UPCOMING = [
-  "Harvest marketplace",
-  "SSLCommerz sandbox checkout",
-  "Operator & Admin dashboards",
-  "Gemini harvest assistant",
+const PLATFORM_FEATURES = [
+  "Verified farmer groups",
+  "Harvest pre-orders in kg",
+  "Live stock tracking",
+  "SSLCommerz sandbox ready",
 ] as const;
 
 function XLogo({ className = "size-4" }: { className?: string }) {
@@ -20,7 +21,7 @@ function XLogo({ className = "size-4" }: { className?: string }) {
   );
 }
 
-/** Dark forest footer with brand blurb, quick links, contact info, X logo and live status. */
+/** Dark forest footer with brand blurb, quick links, categories, contact info, X logo and live status. */
 export function SiteFooter() {
   const year = SITE_CONFIG.launchedYear;
 
@@ -35,7 +36,8 @@ export function SiteFooter() {
             <Logo tone="onDark" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-brand-cream/70">
               Pre-order tomorrow&apos;s harvest today. Verified farmer groups sell upcoming
-              harvests directly to families before they are picked, with secure BDT payments.
+              harvests directly to families before they are picked, with secure BDT payments and
+              delivery after harvest day.
             </p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 text-[0.7rem] font-medium tracking-wide text-brand-cream/75">
               <span className="size-1.5 rounded-full bg-brand-gold" aria-hidden />
@@ -66,15 +68,16 @@ export function SiteFooter() {
               Crop categories
             </h3>
             <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-brand-cream/75">
-              {["Fruit", "Vegetable", "Rice & Grain", "Fish", "Honey & Dairy", "Spice"].map(
-                (category) => (
-                  <li key={category}>
-                    <Link href="/batches" className="transition-colors hover:text-brand-cream">
-                      {category}
-                    </Link>
-                  </li>
-                ),
-              )}
+              {CROP_CATEGORIES.map((category) => (
+                <li key={category}>
+                  <Link
+                    href={`/batches?category=${encodeURIComponent(category)}`}
+                    className="transition-colors hover:text-brand-cream"
+                  >
+                    {category}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -83,12 +86,19 @@ export function SiteFooter() {
               Contact
             </h3>
             <ul className="mt-5 space-y-2.5 text-sm text-brand-cream/75">
-              <li>{SITE_CONFIG.contact.email}</li>
+              <li>
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="transition-colors hover:text-brand-cream"
+                >
+                  {SITE_CONFIG.contact.email}
+                </a>
+              </li>
               <li>{SITE_CONFIG.contact.phone}</li>
               <li>{SITE_CONFIG.contact.address}</li>
             </ul>
             <div className="mt-5 flex flex-wrap gap-2">
-              {UPCOMING.map((item) => (
+              {PLATFORM_FEATURES.map((item) => (
                 <Badge
                   key={item}
                   variant="ghost"
