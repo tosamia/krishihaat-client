@@ -4,9 +4,19 @@ Web client for **KrishiHaat** — Assignment 10, Category 0008, Farm-to-Home Har
 
 Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + shadcn/ui conventions + Framer Motion + Lucide + React Hook Form + Zod + Sonner + Recharts + BetterAuth client.
 
+## Phase 05 status — SSLCommerz sandbox checkout & payment result pages
+
+- **Checkout:** after `POST /api/orders` creates a `pending`/`unpaid` order, `PreOrderForm` immediately calls `POST /api/payments/init` with the buyer JWT and redirects the browser to the returned SSLCommerz sandbox `gatewayUrl`. If initiation fails (e.g. 503 `PAYMENT_GATEWAY_NOT_CONFIGURED`, 502 gateway error), the order is kept and `CheckoutPanel` shows the server's honest error with an enabled **Pay with SSLCommerz** retry button; stock/order conflicts (`BATCH_SOLD_OUT`, `INSUFFICIENT_STOCK`, `BATCH_NOT_OPEN`, `HARVEST_DATE_PASSED`, `ORDER_NOT_PAYABLE`) also refresh the batch. Nothing is simulated and no client price is trusted.
+- **Result pages:** `/payment/success`, `/payment/fail`, `/payment/cancel` are public routes rendered by `PaymentResultView` inside `<Suspense>`. The query string (`tranId`, `status`, `reason`) is only a hint — the page reads the buyer-owned order and latest `VALID` payment record from `GET /api/payments/order/:tranId` with the JWT.
+  - `/payment/success`: confirmed/paid receipt (batch, crop, farm, quantity, total, harvest date, tranId, SSLCommerz `valId`, payment method, verified time, buyer) with **View my orders** and back-to-batch buttons; `cancelled`/`refund_pending` shows **"Sold out, refund pending"** with the kept VALID payment; pending orders stay "still confirming" (forged `?status=confirmed` is ignored); unknown/missing transactions and signed-out visitors get honest states (guests see a login prompt, never order details).
+  - `/payment/fail` and `/payment/cancel`: clear **"nothing was charged"** messaging with a **Back to harvest batch** button using the order's `batchId`; if the order was actually paid, the page says so instead of claiming a failure; a pending order with a failed verification shows "couldn't verify yet" and remains pending.
+- **Buyer history:** confirmed payments appear on `/dashboard/user/orders` (Confirmed / Paid) and `/dashboard/user/payments` (VALID record with tranId, crop name, amount, card type); failed/cancelled attempts appear with FAILED/CANCELLED badges.
+
+> Live SSLCommerz sandbox was **not** exercised locally (server sandbox credentials are empty). Payment UI/API was verified end to end against a local mock implementing the same SSLCommerz REST endpoints; see Verification notes and `../planning/PROJECT_PROGRESS.md` §3.5.
+
 ## Phase 04 status (public website + all three dashboards complete)
 
-Implemented and verified against the real Phase 03 server APIs.
+Implemented and verified against the real Phase 03 server APIs (pre-Phase 05 checkout hand-off described below was replaced by the Phase 05 flow above).
 
 ### Role dashboards (buyer, operator, admin)
 
@@ -70,6 +80,8 @@ Only `NEXT_PUBLIC_*` values belong here — never place secrets in client env. G
 | `/batches/[id]` | Public | Harvest details, live inventory, operator summary and buyer pre-order form (guests → login with `next`) |
 | `/about` | Public | Story, 4-step workflow, roles, trust values, pillars and CTAs |
 | `/login`, `/register` | Guests only | Authenticated users redirect to their dashboard |
+| `/payment/success` | Public | Buyer payment receipt for `?tranId=` (confirmed/paid, or "Sold out, refund pending" for cancelled/refund_pending); guests are asked to sign in instead of seeing order details |
+| `/payment/fail`, `/payment/cancel` | Public | Failed/cancelled checkout with "nothing was charged" and a Back to harvest batch button; still reads real order status when signed in |
 | `/dashboard` | Authenticated | Redirects to role dashboard |
 | `/dashboard/user` (+ `/orders`, `/payments`) | Role `user` | Live stats, order history with status filters, payment history |
 | `/dashboard/operator` (+ `/add-batch`, `/my-batches`, `/my-batches/[id]`) | Role `operator` | Stats, Add Batch (verified only), batch management/status actions, batch buyer orders |
@@ -93,7 +105,8 @@ src/
 │   ├── shared/                Container, Logo, Reveal, SectionHeading, SiteHeader, SiteFooter, UserAvatar, PlatformStatus
 │   ├── home/                  HeroSection, TrustStrip, LatestBatchesSection, HowItWorksSection, SeasonalCropsSection, AudienceSection, PillarsSection, CtaSection
 │   ├── batches/               BatchCard, skeletons, BatchesExplorer, BatchDetail, PreOrderForm
-│   ├── checkout/              CheckoutPanel (pending/unpaid hand-off until SSLCommerz)
+│   ├── checkout/              CheckoutPanel (SSLCommerz init + honest error/retry)
+    payment/               PaymentResultView (success / fail / cancel states + skeleton)
 │   ├── auth/                  AuthShell
 │   ├── dashboard/             DashboardShell, StatCard, StatusBadge, states, TableShell, Modal/ConfirmDialog, ImageUploader, BatchForm, CropFormModal, BatchOrdersView
 │   └── providers/             AuthProvider (session → JWT → user)
@@ -103,7 +116,8 @@ src/
 ├── lib/
 │   ├── api/client.ts          Typed fetch wrapper (envelope, errors, Bearer token, FormData support)
 │   ├── api/batches.ts         Public batches list/latest/detail + create order calls
-│   ├── api/dashboard.ts       Authenticated dashboard APIs (stats, my orders/payments, operator batches, admin crops/users/batches/payments, upload)
+│   ├── api/payments.ts        Payment init (`POST /payments/init`) and buyer result lookup (`GET /payments/order/:tranId`)
+        api/dashboard.ts       Authenticated dashboard APIs (stats, my orders/payments, operator batches, admin crops/users/batches/payments, upload)
 │   ├── format.ts              BDT, kg, harvest date and countdown formatting
 │   ├── crop-images.ts         Local/ImgBB image resolution and category fallbacks
 │   ├── auth/client.ts         BetterAuth browser client
@@ -131,6 +145,15 @@ src/
 - Full guidance: `../planning/DESIGN_SYSTEM.md`.
 
 ## Verification notes
+
+### Phase 05 SSLCommerz sandbox checkout & result pages
+
+- `npm run typecheck` passed; `npm run lint` exit 0 (0 errors, same 2 pre-existing React Compiler warnings for RHF `watch()` in register/profile); `npm run build` compiled successfully with 26 routes including `/payment/success`, `/payment/fail`, `/payment/cancel` (static shells with client result view inside `<Suspense>`).
+- Headless Chrome CDP script against the production build (`next start -p 3000`) + compiled API on `:5000` (sandbox credentials overridden to a local mock SSLCommerz gateway + a second API instance with empty credentials on `:5001`) + local MongoDB: **UI 10/10 passed** and **API 20/20 passed**.
+- UI coverage: login → `/batches/[id]` pre-order (10 kg, BDT 1,050) → server init → browser redirect to the mock hosted page (order still `pending`/`unpaid`, stock unchanged 40) → pay → `/payment/success` receipt (batch, 10 kg, BDT 1,050, tranId, `valId`, VISA-Debit, buyer email, Confirmed/Paid badges, My Orders + back links) and DB state (confirmed/paid, stock 40→30, one VALID record); View my orders → buyer orders/payment history reflect it (crop name, amount, VALID, card type); mobile 390px no overflow; sold-out before confirmation → `/payment/success` "Sold out, refund pending" with Cancelled/Refund Pending badges and kept VALID payment; failed payment → `/payment/fail` "nothing was charged" + FAILED record + stock unchanged; cancelled checkout → `/payment/cancel` "nothing was charged" + CANCELLED record + stock unchanged; pending order stays "still confirming" even with forged `?status=confirmed`, retry "Check again" does not fake progress, verification-unavailable reason stays pending; unknown/missing tranId and guest access show no order details (guest success asks to sign in, guest fail/cancel says nothing was charged); checkout panel shows honest 502 gateway error inline + toast with an enabled retry that then reaches the mock gateway, and cancel after retry records CANCELLED; zero uncaught exceptions and zero unexpected 5xx.
+- API contract checks: unique `(tranId, status)` index; init 401/403/400/404/ownership; init sends server-computed BDT total, buyer details and server callback URLs and never leaks the store password; gateway init rejection → 502 without touching order/stock; buyer-scoped result lookup; success callback validates once via `val_id`, confirms/paid, stores VALID payment with server amount/card type, decrements stock once; duplicate and 6-way concurrent duplicate success callbacks deduct once and keep one record; forged fail/cancel after paid is ignored, paid re-init blocked 409; invalid/missing/INVALID/amount/tran_id/currency mismatches never confirm or touch stock; unknown/malformed callbacks never hit validation; validation outage keeps order pending and a later retry recovers; fail/cancel record FAILED/CANCELLED once, idempotent, stock untouched; validated success after premature fail recovers; Challenge 4 concurrent last-5-kg race → exactly one confirmed, one cancelled/refund_pending, stock 0, both VALID records kept, redirects match final outcome, duplicates never deduct again; sequential sold-out and cancelled-batch payment → refund_pending with VALID record and no stock change; DB duplicate payment insert blocked E11000; unconfigured server returns honest 503 `PAYMENT_GATEWAY_NOT_CONFIGURED` naming the env vars without touching the order.
+- Test fixtures (4 users, 1 crop, 13 batches, 25 orders, 17 payments) were removed by the script in `finally`. Local `.env` was not modified; mock settings were passed only to the spawned test processes.
+- Not verified locally: live SSLCommerz sandbox hosted checkout with real sandbox store credentials (empty in `.env`). No live-mode gateway is used or accepted by the server.
 
 ### Phase 04 dashboards (buyer, operator, admin)
 
