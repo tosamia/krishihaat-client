@@ -65,7 +65,7 @@ export default function AdminTransactionsPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-muted">
           Every transaction record in the payments collection — valid, failed and cancelled attempts.
-          Revenue is counted from VALID records only.
+          Revenue includes VALID records. DEMO transactions are simulated and involve no charge.
         </p>
       </div>
 

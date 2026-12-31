@@ -66,7 +66,7 @@ export default function UserPaymentsPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-muted">
           Transaction records from your pre-orders, including valid, failed and cancelled attempts.
-          New records appear here after SSLCommerz checkout is completed.
+          New records appear here after checkout. DEMO payments are simulated and involve no charge.
         </p>
       </div>
 

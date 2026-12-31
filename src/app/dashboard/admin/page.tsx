@@ -49,7 +49,7 @@ export default function AdminDashboardPage() {
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-muted">
           Live platform totals and charts computed with MongoDB aggregation pipelines. Revenue always
           comes from <strong className="font-semibold text-brand-forest">VALID</strong> payment records
-          only.
+          only. Transactions marked DEMO are simulated and included in these totals.
         </p>
       </div>
 
