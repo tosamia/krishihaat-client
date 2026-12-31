@@ -1,28 +1,16 @@
-import Link from "next/link";
-import { Container } from "@/components/shared/container";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { Button } from "@/components/ui/button";
+import { Suspense } from "react";
+import { BatchesExplorer, BatchesExplorerFallback } from "@/components/batches/batches-explorer";
 
-export const metadata = { title: "Harvest Batches" };
+export const metadata = {
+  title: "Harvest Batches",
+  description:
+    "Browse open harvest batches from verified farmer groups. Search by harvest or crop, filter by category and district, and pre-order fresh produce in kilograms before it is picked.",
+};
 
 export default function BatchesPage() {
   return (
-    <section className="py-16 sm:py-24">
-      <Container>
-        <SectionHeading
-          eyebrow="Harvest Batches"
-          title="Fresh harvests, opening soon."
-          description="The live harvest marketplace with server-side search, filters, sorting and pagination is coming in Phase 03. Register as a buyer now so your account is ready."
-        />
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Button asChild className="rounded-full">
-            <Link href="/register">Create an account</Link>
-          </Button>
-          <Button asChild variant="outline" className="rounded-full">
-            <Link href="/">Back to Home</Link>
-          </Button>
-        </div>
-      </Container>
-    </section>
+    <Suspense fallback={<BatchesExplorerFallback />}>
+      <BatchesExplorer />
+    </Suspense>
   );
 }
