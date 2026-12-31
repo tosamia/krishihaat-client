@@ -1,4 +1,5 @@
 import type { ApiSuccess } from "@/lib/api/client";
+import type { UserRole } from "@/lib/auth/types";
 
 /** Shape of GET /api/health (Phase 01). Mirrors the server HealthReport. */
 export interface HealthReport {
@@ -156,4 +157,41 @@ export interface CreateOrderInput {
   buyerPhone: string;
   deliveryAddress: string;
   deliveryDistrict: string;
+}
+
+/** Live, orderable harvest snapshot returned by the Gemini Harvest Assistant. */
+export interface AiRecommendedBatch {
+  id: string;
+  title: string;
+  cropName: string;
+  category: CropCategory;
+  farmName: string;
+  district: string;
+  harvestDate: string;
+  availableKg: number;
+  pricePerKg: number;
+  minOrderKg: number;
+  deliveryCharge: number;
+}
+
+/** POST /api/ai/harvest-assistant response data (buyer-only). */
+export interface AiHarvestAssistantData {
+  answer: string;
+  recommendedBatches: AiRecommendedBatch[];
+  followUpQuestions: string[];
+  model: string;
+  context: {
+    openBatches: number;
+    activeCrops: number;
+    snapshotAt: string;
+  };
+  askedBy: {
+    name: string;
+    role: UserRole;
+  };
+}
+
+export interface AiHistoryMessage {
+  role: "user" | "assistant";
+  content: string;
 }
