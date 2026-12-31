@@ -4,6 +4,14 @@ Web client for **KrishiHaat** — Assignment 10, Category 0008, Farm-to-Home Har
 
 Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + shadcn/ui conventions + Framer Motion + Lucide + React Hook Form + Zod + Sonner + Recharts + BetterAuth client.
 
+## Phase 06 status — Gemini AI Harvest Assistant
+
+- **Route & access:** `/ai-assistant` (static route shell) renders the client `HarvestAssistant` component. It is linked from the public navbar and footer (**AI Assistant**) and from the buyer dashboard menu (**AI Assistant**). Signed-out visitors see a sign-in gate with **Sign in to ask** / **Create buyer account** links and no composer; operators/admins see a "Haat Mitra is for buyer accounts" gate. The browser only calls `POST /api/ai/harvest-assistant` with the buyer JWT — Gemini is never called from the client and no AI secret exists in `NEXT_PUBLIC_*`.
+- **Premium chat experience:** branded hero ("Meet Haat Mitra, your Harvest Assistant"), 6 suggested questions, conversation thread with user/assistant bubbles, animated typing/loading state with a disabled composer while Gemini is thinking, `Enter` to ask (`Shift + Enter` newline), 600-character counter, **New chat**, follow-up chips from the last answer and a side rail explaining live-data grounding, server-side key and honest limits.
+- **Harvest recommendations:** answers render as plain text (never raw HTML) and any batch ids returned by the server are shown as compact recommendation cards (crop/category, farm, district, BDT/kg, available kg, harvest date, minimum order, delivery charge) linking to `/batches/[id]`. Only real, currently open batches sent back by the server can appear.
+- **Errors & empty states:** friendly inline alerts with retry for quota (`AI_QUOTA_EXCEEDED`), upstream failures, safety blocks, per-buyer rate limit (`AI_RATE_LIMITED`), expired session (sign-in link) and missing credentials (**"AI assistant not configured"** naming `GEMINI_API_KEY`). Failures never append a fake assistant answer; the buyer's question stays visible and a retry does not duplicate it. A retry after a quota or network failure recovers once the service is available.
+- **Verification:** `npm run typecheck`, `npm run lint` (0 errors, same 2 pre-existing RHF `watch()` warnings) and `npm run build` (27 routes incl. static `/ai-assistant`) passed. Headless Chrome CDP script against the production build + compiled API (mock Gemini endpoint; second API instance with empty key): **UI 7/7 and API 9/9 checks passed**. Live Google Gemini was not called because `GEMINI_API_KEY` is empty locally.
+
 ## Phase 05 status — SSLCommerz sandbox checkout & payment result pages
 
 - **Checkout:** after `POST /api/orders` creates a `pending`/`unpaid` order, `PreOrderForm` immediately calls `POST /api/payments/init` with the buyer JWT and redirects the browser to the returned SSLCommerz sandbox `gatewayUrl`. If initiation fails (e.g. 503 `PAYMENT_GATEWAY_NOT_CONFIGURED`, 502 gateway error), the order is kept and `CheckoutPanel` shows the server's honest error with an enabled **Pay with SSLCommerz** retry button; stock/order conflicts (`BATCH_SOLD_OUT`, `INSUFFICIENT_STOCK`, `BATCH_NOT_OPEN`, `HARVEST_DATE_PASSED`, `ORDER_NOT_PAYABLE`) also refresh the batch. Nothing is simulated and no client price is trusted.
@@ -78,6 +86,7 @@ Only `NEXT_PUBLIC_*` values belong here — never place secrets in client env. G
 | `/` | Public | Official hero, 6 latest open batches, 4-step workflow, seasonal crop tiles, audience/pillars/CTA |
 | `/batches` | Public | Server-paginated marketplace (search, category, district, sort, 9/page) with URL state |
 | `/batches/[id]` | Public | Harvest details, live inventory, operator summary and buyer pre-order form (guests → login with `next`) |
+| `/ai-assistant` | Public page; buyer-only chat | Haat Mitra Gemini Harvest Assistant: suggested questions, grounded answers, harvest recommendations, loading/error states; guests see a sign-in gate, operators/admins a role gate |
 | `/about` | Public | Story, 4-step workflow, roles, trust values, pillars and CTAs |
 | `/login`, `/register` | Guests only | Authenticated users redirect to their dashboard |
 | `/payment/success` | Public | Buyer payment receipt for `?tranId=` (confirmed/paid, or "Sold out, refund pending" for cancelled/refund_pending); guests are asked to sign in instead of seeing order details |
@@ -106,7 +115,8 @@ src/
 │   ├── home/                  HeroSection, TrustStrip, LatestBatchesSection, HowItWorksSection, SeasonalCropsSection, AudienceSection, PillarsSection, CtaSection
 │   ├── batches/               BatchCard, skeletons, BatchesExplorer, BatchDetail, PreOrderForm
 │   ├── checkout/              CheckoutPanel (SSLCommerz init + honest error/retry)
-    payment/               PaymentResultView (success / fail / cancel states + skeleton)
+│   ├── payment/               PaymentResultView (success / fail / cancel states + skeleton)
+│   ├── ai/                    HarvestAssistant (Haat Mitra chat page: suggestions, thread, recommendations, gates, errors)
 │   ├── auth/                  AuthShell
 │   ├── dashboard/             DashboardShell, StatCard, StatusBadge, states, TableShell, Modal/ConfirmDialog, ImageUploader, BatchForm, CropFormModal, BatchOrdersView
 │   └── providers/             AuthProvider (session → JWT → user)
@@ -117,7 +127,8 @@ src/
 │   ├── api/client.ts          Typed fetch wrapper (envelope, errors, Bearer token, FormData support)
 │   ├── api/batches.ts         Public batches list/latest/detail + create order calls
 │   ├── api/payments.ts        Payment init (`POST /payments/init`) and buyer result lookup (`GET /payments/order/:tranId`)
-        api/dashboard.ts       Authenticated dashboard APIs (stats, my orders/payments, operator batches, admin crops/users/batches/payments, upload)
+│   ├── api/ai.ts              Harvest Assistant call (`POST /ai/harvest-assistant`), suggested questions, length limit
+│   ├── api/dashboard.ts       Authenticated dashboard APIs (stats, my orders/payments, operator batches, admin crops/users/batches/payments, upload)
 │   ├── format.ts              BDT, kg, harvest date and countdown formatting
 │   ├── crop-images.ts         Local/ImgBB image resolution and category fallbacks
 │   ├── auth/client.ts         BetterAuth browser client
@@ -145,6 +156,15 @@ src/
 - Full guidance: `../planning/DESIGN_SYSTEM.md`.
 
 ## Verification notes
+
+### Phase 06 Gemini AI Harvest Assistant
+
+- `npm run typecheck` passed; `npm run lint` exit 0 (0 errors, same 2 pre-existing React Compiler warnings for RHF `watch()` in register/profile); `npm run build` compiled successfully with 27 routes including static `/ai-assistant`.
+- Headless Chrome CDP script against the production build (`next start -p 3000`) + compiled API on `:5000` (test `GEMINI_API_KEY` + local mock Gemini endpoint) + a second API on `:5001` with empty `GEMINI_API_KEY` + local MongoDB: **UI 7/7 passed** and **API 9/9 passed**.
+- UI coverage: navbar **AI Assistant** link → `/ai-assistant`; guest sign-in gate with login/register links and no composer; buyer dashboard link; 6 suggested questions; clicking a suggestion shows the typing/loading indicator with disabled input and send button → grounded answer, 2 real recommendation cards (sold-out batch filtered out) linking to `/batches/[id]`, 2 follow-up chips; typed question via `Enter` sends, clears input and forwards prior user/assistant turns; Gemini quota error shows a friendly "Gemini free-tier limit reached" alert with no fake answer and the question kept in the thread, then **Try again** recovers without duplicating the question; 6th request → clear "Slow down for a moment" rate-limit alert; 390px mobile layout has no horizontal overflow and keeps a usable composer; operator account sees the buyer-only role gate with no composer; with `GEMINI_API_KEY` empty, the UI shows **"AI assistant not configured"** naming `GEMINI_API_KEY`, zero fake answers, zero Gemini calls and exactly one expected 503; 0 uncaught page exceptions and 0 unexpected 5xx.
+- API contract checks: 401 for missing/invalid buyer JWT; 403 for operator/admin; 8 malformed payloads rejected with 400 `VALIDATION_ERROR` and never reach Gemini; success returns an answer grounded in a prompt containing the 6 fixture open batches (titles, ids, farms, price, delivery) and excluding sold-out/past-harvest/dispatched/cancelled batches, with only real open batch recommendations (deduped, capped at 4, closed/unknown ids dropped) and sanitized follow-ups; system instruction names KrishiHaat/Haat Mitra; structured JSON schema requested; Gemini key sent only in the server-side request header and never in API responses/health; quota → 429 `AI_QUOTA_EXCEEDED`, upstream 500 → 502 `AI_UPSTREAM_ERROR`, non-JSON output → 502 `AI_INVALID_RESPONSE`, safety finish → 422 `AI_BLOCKED` (no internals leaked); 6th buyer request in the window → 429 `AI_RATE_LIMITED` with `Retry-After` and no Gemini call; rate limit is per buyer; history forwarded as user/model turns; empty key server → 503 `AI_NOT_CONFIGURED` naming `GEMINI_API_KEY` with zero Gemini calls; business collections unchanged by AI requests.
+- Test fixtures (7 users, 1 crop, 10 batches) were removed by the script in `finally`. Server `.env` was not modified; mock settings were passed only to the spawned test processes.
+- Not verified locally with live Google Gemini: `GEMINI_API_KEY` is empty, so the real model call and real free-tier quota behaviour were exercised against a local mock implementing the Gemini `generateContent` REST response shape. Setting a real key enables the same code path without changes.
 
 ### Phase 05 SSLCommerz sandbox checkout & result pages
 
