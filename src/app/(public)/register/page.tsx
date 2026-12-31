@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { Eye, EyeOff, Loader2, Sprout, UserPlus } from "lucide-react";
 import { toast } from "sonner";
@@ -67,7 +67,7 @@ function RegisterForm() {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<RegisterValues>({
@@ -83,7 +83,7 @@ function RegisterForm() {
     },
   });
 
-  const accountType = watch("accountType");
+  const accountType = useWatch({ control, name: "accountType" });
 
   useEffect(() => {
     if (!loading && user) {

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
@@ -44,7 +44,7 @@ export default function ProfilePage() {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     formState: { errors },
   } = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
@@ -71,8 +71,8 @@ export default function ProfilePage() {
     }
   }, [user, reset]);
 
-  const watchedImage = watch("image");
-  const watchedName = watch("name");
+  const watchedImage = useWatch({ control, name: "image" });
+  const watchedName = useWatch({ control, name: "name" });
 
   if (!user) return null;
 
