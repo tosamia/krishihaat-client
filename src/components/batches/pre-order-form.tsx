@@ -22,6 +22,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { BANGLADESH_DISTRICTS } from "@/constants/districts";
 import { ApiClientError } from "@/lib/api/client";
 import { createOrder } from "@/lib/api/batches";
+import { initPayment } from "@/lib/api/payments";
 import { ROLE_LABELS, dashboardPathForRole, type AuthUser } from "@/lib/auth/types";
 import { formatBdt, formatHarvestDate, formatKg } from "@/lib/format";
 import type { Batch, Order } from "@/types/api";
@@ -30,7 +31,12 @@ interface PreOrderFormProps {
   batch: Batch;
   /** Reference timestamp captured when the batch was fetched (keeps render pure). */
   now: number;
-  onCreated: (order: Order) => void;
+  /**
+   * Called once the pending/unpaid order exists. `paymentError` is set when the
+   * SSLCommerz checkout session could not be started, so the checkout panel can
+   * show the honest reason and let the buyer retry.
+   */
+  onCreated: (order: Order, paymentError?: string | null) => void;
   /** Called when the server reports the batch state changed (sold out, closed…). */
   onBatchStale: () => void;
 }
@@ -311,7 +317,7 @@ interface PreOrderFieldsProps {
   user: AuthUser;
   token: string;
   loginHref: string;
-  onCreated: (order: Order) => void;
+  onCreated: (order: Order, paymentError?: string | null) => void;
   onBatchStale: () => void;
 }
 
@@ -458,8 +464,23 @@ function PreOrderFields({
         },
         token,
       );
-      toast.success("Pre-order placed. It is pending payment.");
-      onCreated(order);
+      // Order is now saved as pending/unpaid. Start the SSLCommerz sandbox
+      // session and hand the browser over to the hosted checkout page.
+      try {
+        const payment = await initPayment(order.id, token);
+        toast.success("Pre-order placed. Redirecting to SSLCommerz sandbox checkout…");
+        onCreated(order, null);
+        window.location.assign(payment.gatewayUrl);
+      } catch (paymentError: unknown) {
+        const message =
+          paymentError instanceof ApiClientError
+            ? paymentError.status === 401
+              ? "Your session has expired. Sign in again to pay for this pre-order."
+              : paymentError.message
+            : "Your pre-order was saved, but we could not open SSLCommerz checkout. Please try again.";
+        toast.error(message);
+        onCreated(order, message);
+      }
     } catch (error: unknown) {
       if (error instanceof ApiClientError) {
         if (error.status === 401) {

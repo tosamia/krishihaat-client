@@ -1,22 +1,35 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
   Check,
   CircleDollarSign,
   Clock3,
   CreditCard,
+  Loader2,
   Lock,
   MapPin,
   Package,
   ShieldCheck,
   Truck,
 } from "lucide-react";
+import { toast } from "sonner";
+import { useAuth } from "@/components/providers/auth-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ApiClientError } from "@/lib/api/client";
+import { initPayment } from "@/lib/api/payments";
 import { formatBdt, formatDateTime, formatHarvestDate, formatKg } from "@/lib/format";
 import type { Order } from "@/types/api";
 
 interface CheckoutPanelProps {
   order: Order;
+  /** Honest reason from the automatic checkout attempt that just failed, if any. */
+  initialPaymentError?: string | null;
+  /** Asks the parent to refresh the batch after a stock/status conflict. */
+  onNeedsRefresh?: () => void;
   /** Clears the local checkout view so the buyer can start another pre-order. */
   onStartAnother?: () => void;
 }
@@ -24,30 +37,86 @@ interface CheckoutPanelProps {
 const CHECKOUT_STEPS = [
   {
     key: "reserved",
-    title: "Order reserved",
+    title: "Order saved",
     description: "Saved as pending and unpaid with a unique transaction ID.",
     state: "done" as const,
   },
   {
     key: "payment",
     title: "SSLCommerz checkout",
-    description: "Secure BDT payment through the SSLCommerz sandbox.",
+    description: "Secure BDT payment on the hosted SSLCommerz sandbox page.",
     state: "next" as const,
   },
   {
     key: "confirmed",
     title: "Verified & confirmed",
-    description: "Our server validates the payment before anything is marked paid.",
+    description: "Our server validates the payment and reserves stock atomically.",
     state: "locked" as const,
   },
 ];
 
+const STOCK_CONFLICT_CODES = new Set([
+  "BATCH_SOLD_OUT",
+  "INSUFFICIENT_STOCK",
+  "BATCH_NOT_OPEN",
+  "HARVEST_DATE_PASSED",
+  "ORDER_NOT_PAYABLE",
+]);
+
 /**
- * Checkout UI prepared for the Phase 05 SSLCommerz integration.
- * It only reflects the real server response (pending / unpaid) and never
- * simulates a successful payment or unlocks the confirmation step.
+ * Checkout panel for a real pending / unpaid pre-order. It only reflects the
+ * server response and hands the browser to the SSLCommerz sandbox checkout
+ * URL returned by POST /api/payments/init — payment is never simulated here,
+ * and the order stays unpaid until the server validates the gateway callback.
  */
-export function CheckoutPanel({ order, onStartAnother }: CheckoutPanelProps) {
+export function CheckoutPanel({
+  order,
+  initialPaymentError = null,
+  onNeedsRefresh,
+  onStartAnother,
+}: CheckoutPanelProps) {
+  const { token, loading: authLoading } = useAuth();
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState<string | null>(initialPaymentError);
+  const [needsLogin, setNeedsLogin] = useState(false);
+
+  const handlePay = async () => {
+    if (paying) return;
+    setPayError(null);
+    setNeedsLogin(false);
+
+    if (!token) {
+      const message = "Your session has expired. Sign in again to pay for this pre-order.";
+      setPayError(message);
+      setNeedsLogin(true);
+      toast.error(message);
+      return;
+    }
+
+    setPaying(true);
+    try {
+      const payment = await initPayment(order.id, token);
+      toast.message("Opening SSLCommerz sandbox checkout…");
+      window.location.assign(payment.gatewayUrl);
+    } catch (error: unknown) {
+      let message = "We could not open SSLCommerz checkout right now. Please try again.";
+      if (error instanceof ApiClientError) {
+        if (error.status === 401) {
+          message = "Your session has expired. Sign in again to pay for this pre-order.";
+          setNeedsLogin(true);
+        } else {
+          message = error.message;
+        }
+        if (STOCK_CONFLICT_CODES.has(error.code)) {
+          onNeedsRefresh?.();
+        }
+      }
+      setPayError(message);
+      toast.error(message);
+      setPaying(false);
+    }
+  };
+
   return (
     <div
       data-testid="checkout-panel"
@@ -205,20 +274,44 @@ export function CheckoutPanel({ order, onStartAnother }: CheckoutPanelProps) {
           <div className="flex items-start gap-2.5">
             <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-forest" />
             <p className="text-[0.8rem] leading-relaxed text-brand-forest/85">
-              <span className="font-semibold">SSLCommerz sandbox checkout is next.</span> The
-              online gateway opens in the next phase. Your order stays saved as pending and
-              unpaid, stock is not reserved until a validated payment, and this page never
-              simulates a successful payment.
+              <span className="font-semibold">Secure SSLCommerz sandbox checkout.</span> You will
+              pay {formatBdt(order.totalAmount)} on the hosted gateway page. Your order stays
+              pending and unpaid and stock is reserved only after our server validates the
+              payment.
             </p>
           </div>
+
+          {payError && (
+            <div
+              role="alert"
+              data-testid="checkout-payment-error"
+              className="mt-3.5 flex items-start gap-2 rounded-xl border border-destructive/30 bg-white/80 px-3 py-2.5 text-[0.8rem] leading-relaxed text-destructive"
+            >
+              <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
+              <div>
+                <p className="font-semibold">{payError}</p>
+                {needsLogin && (
+                  <Link
+                    href="/login?next=%2Fdashboard%2Fuser%2Forders"
+                    className="mt-1 inline-flex font-semibold text-brand-forest underline underline-offset-4"
+                  >
+                    Sign in again
+                  </Link>
+                )}
+              </div>
+            </div>
+          )}
+
           <Button
             type="button"
-            disabled
-            aria-disabled="true"
+            onClick={handlePay}
+            disabled={paying || authLoading}
+            aria-busy={paying}
+            data-testid="pay-with-sslcommerz"
             className="mt-3.5 w-full rounded-full"
           >
-            <Lock aria-hidden />
-            Pay with SSLCommerz — coming soon
+            {paying ? <Loader2 aria-hidden className="animate-spin" /> : <CreditCard aria-hidden />}
+            {paying ? "Opening SSLCommerz…" : "Pay with SSLCommerz"}
           </Button>
         </div>
 

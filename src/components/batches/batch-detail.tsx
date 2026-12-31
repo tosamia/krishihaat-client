@@ -66,9 +66,11 @@ export function BatchDetail() {
 
   const [result, setResult] = useState<FetchResult | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
-  const [createdOrder, setCreatedOrder] = useState<{ batchId: string; order: Order } | null>(
-    null,
-  );
+  const [createdOrder, setCreatedOrder] = useState<{
+    batchId: string;
+    order: Order;
+    paymentError: string | null;
+  } | null>(null);
   const purchaseRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -103,9 +105,9 @@ export function BatchDetail() {
   const refreshBatch = useCallback(() => setReloadToken((value) => value + 1), []);
 
   const handleCreated = useCallback(
-    (order: Order) => {
+    (order: Order, paymentError?: string | null) => {
       if (!id) return;
-      setCreatedOrder({ batchId: id, order });
+      setCreatedOrder({ batchId: id, order, paymentError: paymentError ?? null });
       window.setTimeout(() => {
         purchaseRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 80);
@@ -538,7 +540,10 @@ export function BatchDetail() {
           <div ref={purchaseRef} className="scroll-mt-28 lg:sticky lg:top-24">
             {activeOrder ? (
               <CheckoutPanel
+                key={activeOrder.id}
                 order={activeOrder}
+                initialPaymentError={createdOrder?.paymentError ?? null}
+                onNeedsRefresh={refreshBatch}
                 onStartAnother={() => {
                   setCreatedOrder(null);
                   refreshBatch();
