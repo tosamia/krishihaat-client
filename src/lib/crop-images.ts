@@ -16,6 +16,19 @@ const CATEGORY_IMAGES: Record<string, string> = {
 
 const REMOTE_IMAGE_HOSTS = new Set(["i.ibb.co", "ibb.co"]);
 
+function safeStoredImage(raw: string | undefined): string | null {
+  const value = raw?.trim() ?? "";
+  if (!value) return null;
+  if (value.startsWith("/images/")) return value;
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && REMOTE_IMAGE_HOSTS.has(url.hostname)) return value;
+  } catch {
+    // Not a URL – use local photography.
+  }
+  return null;
+}
+
 function vegetableImageFor(text: string): string {
   const lower = text.toLowerCase();
   if (lower.includes("potato") || lower.includes("aloo")) return "/images/fresh-potatoes.jpg";
@@ -57,22 +70,52 @@ export function fallbackBatchImage(batch: Pick<Batch, "category" | "cropName">):
 export function resolveBatchImage(
   batch: Pick<Batch, "image" | "category" | "cropName">,
 ): string {
-  const raw = batch.image?.trim() ?? "";
-  if (raw.startsWith("/images/")) return raw;
-  if (raw) {
-    try {
-      const url = new URL(raw);
-      if (url.protocol === "https:" && REMOTE_IMAGE_HOSTS.has(url.hostname)) {
-        return raw;
-      }
-    } catch {
-      // Not a URL – fall back to local photography.
-    }
-  }
-  return fallbackBatchImage(batch);
+  return safeStoredImage(batch.image) ?? fallbackBatchImage(batch);
 }
 
 /** Fallback image for a crop category label (e.g. about page tiles). */
 export function imageForCategory(category: string): string {
   return CATEGORY_IMAGES[category] ?? "/images/hero-vegetable-baskets.jpg";
+}
+
+/**
+ * Crop-name aware fallback for order snapshots and payment rows, which do not
+ * carry a category. Matches common Bangladeshi crop names, then category words.
+ */
+export function fallbackCropImage(cropName: string): string {
+  const text = cropName.toLowerCase();
+  if (/(mango|aam|lychee|litchu|guava|peyara|jackfruit|kathal|banana|kola|papaya|pineapple|watermelon|fruit)/.test(text)) {
+    return "/images/crops/mango.jpg";
+  }
+  if (/(rice|paddy|dhan|chinigura|miniket|atop|balam|wheat|grain|dal|lentil)/.test(text)) {
+    return "/images/crops/rice.jpg";
+  }
+  if (/(fish|rui|ilish|hilsha|catla|magur|tilapia|prawn|shrimp|pangash|koi)/.test(text)) {
+    return "/images/crops/fish.jpg";
+  }
+  if (/(honey|milk|dairy|ghee|butter|mishti|sweet|curd|dahi)/.test(text)) {
+    return "/images/crops/honey.jpg";
+  }
+  if (/(spice|chili|chilli|turmeric|holud|cumin|jeera|coriander|dhonia|ginger|ada|garlic|rosun|cardamom|elach|cinnamon|clove|mustard|morich)/.test(text)) {
+    return "/images/crops/spices.jpg";
+  }
+  if (/(potato|aloo)/.test(text)) return "/images/fresh-potatoes.jpg";
+  if (/(tomato)/.test(text)) return "/images/vine-tomatoes.jpg";
+  if (/(spinach|leaf|greens|shaak|shak|palong|lau|gourd|brinjal|begun|okra|bhendi|bean|cabbage|cauliflower|carrot|pumpkin|cucumber|vegetable)/.test(text)) {
+    return "/images/crops/greens.jpg";
+  }
+  return "/images/hero-vegetable-baskets.jpg";
+}
+
+/** Safe image for an order snapshot (stored URL when allowed, else crop fallback). */
+export function resolveOrderImage(order: { image: string; cropName: string }): string {
+  return safeStoredImage(order.image) ?? fallbackCropImage(order.cropName);
+}
+
+/** Safe image for an admin crop row / stored crop image. */
+export function resolveCropImage(crop: { image?: string; name?: string; category?: string }): string {
+  return (
+    safeStoredImage(crop.image) ??
+    (crop.category ? imageForCategory(crop.category) : fallbackCropImage(crop.name ?? ""))
+  );
 }

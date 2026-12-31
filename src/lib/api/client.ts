@@ -40,6 +40,8 @@ export class ApiClientError extends Error {
 interface ApiFetchOptions extends Omit<RequestInit, "body"> {
   /** JSON-serializable request body. */
   json?: unknown;
+  /** Multipart form body (browser sets the boundary header automatically). */
+  formData?: FormData;
   /** Access token for protected routes (Phase 02+). */
   token?: string;
 }
@@ -54,7 +56,7 @@ export async function apiFetch<T>(
   path: string,
   options: ApiFetchOptions = {},
 ): Promise<ApiSuccess<T>> {
-  const { json, token, headers, ...init } = options;
+  const { json, formData, token, headers, ...init } = options;
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
 
   const response = await fetch(`${publicEnv.NEXT_PUBLIC_API_URL}${normalizedPath}`, {
@@ -67,6 +69,7 @@ export async function apiFetch<T>(
       ...headers,
     },
     ...(json !== undefined ? { body: JSON.stringify(json) } : {}),
+    ...(formData !== undefined ? { body: formData } : {}),
   });
 
   let body: ApiResult<T> | null = null;
