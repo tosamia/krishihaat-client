@@ -16,6 +16,7 @@ import {
   Receipt,
   ShieldAlert,
   ShoppingBag,
+  Sparkles,
   Sprout,
   User,
   Users,
@@ -47,6 +48,7 @@ const MENUS: Record<UserRole, MenuItem[]> = {
     { label: "Overview", href: "/dashboard/user", icon: LayoutDashboard },
     { label: "My Orders", href: "/dashboard/user/orders", icon: ShoppingBag },
     { label: "Payment History", href: "/dashboard/user/payments", icon: Wallet },
+    { label: "AI Assistant", href: "/ai-assistant", icon: Sparkles },
   ],
   operator: [
     { label: "Overview", href: "/dashboard/operator", icon: LayoutDashboard },

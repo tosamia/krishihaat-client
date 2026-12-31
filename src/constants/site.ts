@@ -11,11 +11,13 @@ export const SITE_CONFIG = {
   nav: [
     { label: "Home", href: "/" },
     { label: "Harvest Batches", href: "/batches" },
+    { label: "AI Assistant", href: "/ai-assistant" },
     { label: "About", href: "/about" },
   ],
   footerExplore: [
     { label: "Home", href: "/" },
     { label: "Harvest Batches", href: "/batches" },
+    { label: "AI Assistant", href: "/ai-assistant" },
     { label: "About", href: "/about" },
     { label: "Login", href: "/login" },
     { label: "Register", href: "/register" },
