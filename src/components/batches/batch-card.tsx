@@ -65,7 +65,7 @@ export function BatchCard({ batch, priority = false, className }: BatchCardProps
             {soldOut ? (
               <Badge className="bg-brand-clay text-white shadow-soft">Sold Out</Badge>
             ) : batch.status !== "open" ? (
-              <Badge className="bg-brand-forest-deep/85 text-brand-cream capitalize shadow-soft">
+              <Badge className="bg-brand-forest-deep/85 text-brand-paper capitalize shadow-soft">
                 {batch.status}
               </Badge>
             ) : (
@@ -76,7 +76,7 @@ export function BatchCard({ batch, priority = false, className }: BatchCardProps
             )}
           </div>
 
-          <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 text-[0.72rem] font-semibold text-brand-cream">
+          <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 text-[0.72rem] font-semibold text-brand-paper">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-brand-forest-deep/45 px-3 py-1.5 backdrop-blur-sm">
               <MapPin aria-hidden className="size-3.5 text-brand-gold" />
               {batch.district}
@@ -158,7 +158,7 @@ export function BatchCard({ batch, priority = false, className }: BatchCardProps
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <span className="text-[0.72rem] font-medium text-brand-muted">
-            {soldOut ? "Restocking soon" : `From ${batch.district}`}
+            {soldOut ? "Sold out" : `From ${batch.district}`}
           </span>
           <Button
             asChild

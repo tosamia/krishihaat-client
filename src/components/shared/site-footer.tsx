@@ -26,7 +26,7 @@ export function SiteFooter() {
   const year = SITE_CONFIG.launchedYear;
 
   return (
-    <footer className="relative mt-auto overflow-hidden bg-brand-forest text-brand-cream">
+    <footer className="relative mt-auto overflow-hidden bg-brand-forest text-brand-paper">
       <div aria-hidden className="tilled-rows pointer-events-none absolute inset-0" />
       <div aria-hidden className="noise-overlay pointer-events-none absolute inset-0" />
 
@@ -34,12 +34,12 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_0.7fr_0.9fr_0.9fr] lg:gap-12">
           <div>
             <Logo tone="onDark" />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-brand-cream/70">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-brand-paper/70">
               Pre-order tomorrow&apos;s harvest today. Verified farmer groups sell upcoming
               harvests directly to families before they are picked, with secure BDT payments and
               delivery after harvest day.
             </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 text-[0.7rem] font-medium tracking-wide text-brand-cream/75">
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 text-[0.7rem] font-medium tracking-wide text-brand-paper/75">
               <span className="size-1.5 rounded-full bg-brand-gold" aria-hidden />
               {SITE_CONFIG.category}
             </div>
@@ -54,7 +54,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-brand-cream/75 transition-colors hover:text-brand-cream"
+                    className="text-brand-paper/75 transition-colors hover:text-brand-paper"
                   >
                     {item.label}
                   </Link>
@@ -67,12 +67,12 @@ export function SiteFooter() {
             <h3 className="text-xs font-semibold tracking-[0.16em] text-brand-gold uppercase">
               Crop categories
             </h3>
-            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-brand-cream/75">
+            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-brand-paper/75">
               {CROP_CATEGORIES.map((category) => (
                 <li key={category}>
                   <Link
                     href={`/batches?category=${encodeURIComponent(category)}`}
-                    className="transition-colors hover:text-brand-cream"
+                    className="transition-colors hover:text-brand-paper"
                   >
                     {category}
                   </Link>
@@ -85,11 +85,11 @@ export function SiteFooter() {
             <h3 className="text-xs font-semibold tracking-[0.16em] text-brand-gold uppercase">
               Contact
             </h3>
-            <ul className="mt-5 space-y-2.5 text-sm text-brand-cream/75">
+            <ul className="mt-5 space-y-2.5 text-sm text-brand-paper/75">
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="transition-colors hover:text-brand-cream"
+                  className="transition-colors hover:text-brand-paper"
                 >
                   {SITE_CONFIG.contact.email}
                 </a>
@@ -102,7 +102,7 @@ export function SiteFooter() {
                 <Badge
                   key={item}
                   variant="ghost"
-                  className="h-auto rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-[0.68rem] font-medium text-brand-cream/80"
+                  className="h-auto rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-[0.68rem] font-medium text-brand-paper/80"
                 >
                   {item}
                 </Badge>
@@ -113,7 +113,7 @@ export function SiteFooter() {
 
         <div className="dashed-rule my-9 opacity-25" />
 
-        <div className="flex flex-col gap-4 text-xs text-brand-cream/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 text-xs text-brand-paper/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {SITE_CONFIG.name}. Grown with care for farmers and the families they feed.
           </p>
@@ -124,14 +124,14 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="KrishiHaat on X"
-                className="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-brand-cream transition-colors hover:bg-white/15"
+                className="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-brand-paper transition-colors hover:bg-white/15"
               >
                 <XLogo />
               </a>
-              <Link href="/batches" className="transition-colors hover:text-brand-cream">
+              <Link href="/batches" className="transition-colors hover:text-brand-paper">
                 Harvest Batches
               </Link>
-              <Link href="/about" className="transition-colors hover:text-brand-cream">
+              <Link href="/about" className="transition-colors hover:text-brand-paper">
                 About
               </Link>
             </div>

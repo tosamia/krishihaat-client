@@ -73,7 +73,7 @@ export default function AdminTransactionsPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <section
             data-testid="admin-total-valid-revenue"
-            className="relative overflow-hidden rounded-[1.5rem] border border-brand-leaf/25 bg-brand-forest p-5 text-brand-cream shadow-soft sm:p-6"
+            className="relative overflow-hidden rounded-[1.5rem] border border-brand-leaf/25 bg-brand-forest p-5 text-brand-paper shadow-soft sm:p-6"
           >
             <div aria-hidden className="field-dots absolute inset-0 opacity-20" />
             <div className="relative flex items-start justify-between gap-4">
@@ -81,10 +81,10 @@ export default function AdminTransactionsPage() {
                 <p className="text-[0.68rem] font-semibold tracking-[0.14em] text-brand-gold uppercase">
                   Total valid revenue (all records)
                 </p>
-                <p className="mt-2 font-display text-3xl font-semibold text-brand-cream sm:text-4xl">
+                <p className="mt-2 font-display text-3xl font-semibold text-brand-paper sm:text-4xl">
                   {formatBdt(data.totalValidRevenue)}
                 </p>
-                <p className="mt-1.5 text-xs text-brand-cream/70">
+                <p className="mt-1.5 text-xs text-brand-paper/70">
                   Sum of every payment record with status VALID, independent of the filters below.
                 </p>
               </div>
@@ -127,7 +127,7 @@ export default function AdminTransactionsPage() {
               className={cn(
                 "inline-flex h-9 cursor-pointer items-center rounded-full border px-4 text-xs font-semibold transition-colors",
                 isActive
-                  ? "border-brand-forest bg-brand-forest text-brand-cream shadow-soft"
+                  ? "border-brand-forest bg-brand-forest text-brand-paper shadow-soft"
                   : "border-brand-line-strong bg-white text-brand-forest hover:border-brand-leaf/50 hover:bg-brand-leaf-soft/60",
               )}
             >

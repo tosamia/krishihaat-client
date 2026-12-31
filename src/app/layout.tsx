@@ -69,7 +69,7 @@ export default function RootLayout({
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-brand-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-brand-cream"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-brand-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-brand-paper"
         >
           Skip to content
         </a>
@@ -77,7 +77,6 @@ export default function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
-          forcedTheme="light"
           enableSystem={false}
           disableTransitionOnChange
         >

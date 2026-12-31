@@ -124,12 +124,12 @@ export function CheckoutPanel({
       data-payment-status={order.paymentStatus}
       className="overflow-hidden rounded-[1.9rem] border border-brand-leaf/30 bg-white shadow-lift"
     >
-      <div className="relative overflow-hidden bg-brand-forest px-5 pt-5 pb-6 text-brand-cream sm:px-6">
+      <div className="relative overflow-hidden bg-brand-forest px-5 pt-5 pb-6 text-brand-paper sm:px-6">
         <div aria-hidden className="field-dots absolute inset-0 opacity-25" />
         <div className="relative flex items-start justify-between gap-3">
           <div>
             <span className="eyebrow eyebrow-on-dark">Checkout</span>
-            <h3 className="mt-2 font-display text-[1.65rem] leading-[1.1] font-semibold text-brand-cream">
+            <h3 className="mt-2 font-display text-[1.65rem] leading-[1.1] font-semibold text-brand-paper">
               Complete your pre-order
             </h3>
           </div>
@@ -138,7 +138,7 @@ export function CheckoutPanel({
             Payment pending
           </Badge>
         </div>
-        <p className="relative mt-3 text-[0.83rem] leading-relaxed text-brand-cream/75">
+        <p className="relative mt-3 text-[0.83rem] leading-relaxed text-brand-paper/75">
           Order <span className="font-mono text-[0.78rem] text-brand-gold">{order.tranId}</span>{" "}
           was placed on {formatDateTime(order.createdAt)}. No payment has been taken yet.
         </p>

@@ -16,7 +16,7 @@ function AudienceCard({ panel, id, dark = false }: PanelProps) {
       id={id}
       className={cn(
         "group flex scroll-mt-28 flex-col overflow-hidden rounded-[2.25rem] border shadow-card",
-        dark ? "border-brand-forest-deep bg-brand-forest text-brand-cream" : "border-brand-line bg-white",
+        dark ? "border-brand-forest-deep bg-brand-forest text-brand-paper" : "border-brand-line bg-white",
       )}
     >
       <div className="relative m-2.5 overflow-hidden rounded-[1.75rem]">
@@ -52,7 +52,7 @@ function AudienceCard({ panel, id, dark = false }: PanelProps) {
         <h2
           className={cn(
             "max-w-md font-display text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.03em] sm:text-[2.1rem]",
-            dark ? "text-brand-cream" : "text-brand-forest",
+            dark ? "text-brand-paper" : "text-brand-forest",
           )}
         >
           {panel.title}
@@ -60,7 +60,7 @@ function AudienceCard({ panel, id, dark = false }: PanelProps) {
         <p
           className={cn(
             "mt-3.5 max-w-lg text-[0.95rem] leading-[1.75]",
-            dark ? "text-brand-cream/75" : "text-brand-muted",
+            dark ? "text-brand-paper/75" : "text-brand-muted",
           )}
         >
           {panel.description}
@@ -80,7 +80,7 @@ function AudienceCard({ panel, id, dark = false }: PanelProps) {
               <span
                 className={cn(
                   "text-[0.9rem] leading-relaxed",
-                  dark ? "text-brand-cream/85" : "text-brand-ink/85",
+                  dark ? "text-brand-paper/85" : "text-brand-ink/85",
                 )}
               >
                 {point.text}

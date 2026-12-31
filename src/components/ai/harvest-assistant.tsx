@@ -319,7 +319,7 @@ function AssistantBubble({ message }: { message: ChatMessage }) {
 function UserBubble({ message }: { message: ChatMessage }) {
   return (
     <div data-testid="ai-user-message" className="flex items-start justify-end gap-3">
-      <div className="max-w-[85%] rounded-2xl rounded-tr-md bg-brand-forest px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap text-brand-cream shadow-soft">
+      <div className="max-w-[85%] rounded-2xl rounded-tr-md bg-brand-forest px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap text-brand-paper shadow-soft">
         {message.content}
       </div>
       <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-gold text-brand-forest shadow-soft">
@@ -716,7 +716,7 @@ export function HarvestAssistant() {
                       "rounded-2xl border px-4 py-4 shadow-soft sm:px-5",
                       error.needsLogin
                         ? "border-brand-gold/60 bg-brand-gold-soft/60"
-                        : "border-brand-clay/30 bg-[#fdf3ee]",
+                        : "border-brand-clay/30 bg-[#fdf3ee] dark:bg-brand-clay/10",
                     )}
                   >
                     <div className="flex items-start gap-3">

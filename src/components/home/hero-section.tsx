@@ -157,7 +157,7 @@ export function HeroSection() {
               className="absolute inset-0 bg-gradient-to-t from-brand-forest-deep/70 via-brand-forest-deep/5 to-transparent"
             />
 
-            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-brand-forest-deep/55 px-4 py-3 text-brand-cream backdrop-blur-md sm:inset-x-5 sm:bottom-5">
+            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-brand-forest-deep/55 px-4 py-3 text-brand-paper backdrop-blur-md sm:inset-x-5 sm:bottom-5">
               <div>
                 <p className="text-[0.62rem] font-semibold tracking-[0.18em] text-brand-gold uppercase">
                   Field note

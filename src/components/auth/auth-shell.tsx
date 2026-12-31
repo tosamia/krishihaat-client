@@ -28,15 +28,15 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
             className="object-cover"
           />
           <div aria-hidden className="photo-vignette absolute inset-0" />
-          <div className="absolute inset-x-8 top-8 flex items-center gap-2 text-brand-cream">
+          <div className="absolute inset-x-8 top-8 flex items-center gap-2 text-brand-paper">
             <Logo tone="onDark" />
           </div>
-          <div className="absolute inset-x-8 bottom-8 text-brand-cream">
+          <div className="absolute inset-x-8 bottom-8 text-brand-paper">
             <span className="eyebrow eyebrow-on-dark">Farm to home</span>
             <p className="mt-3 max-w-sm font-display text-[2.1rem] leading-[1.08] font-medium">
               Pre-order tomorrow&apos;s harvest today.
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-brand-cream/80">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-brand-paper/80">
               Verified farmer groups sell upcoming harvests directly to families across
               Bangladesh — fresher produce, fairer prices, full traceability.
             </p>

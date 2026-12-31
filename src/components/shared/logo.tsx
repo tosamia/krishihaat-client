@@ -60,7 +60,7 @@ export function Logo({ tone = "onLight", markOnly = false, className }: LogoProp
         <span
           className={cn(
             "font-display text-[1.45rem] leading-none font-semibold tracking-[-0.035em]",
-            onDark ? "text-brand-cream" : "text-brand-forest",
+            onDark ? "text-brand-paper" : "text-brand-forest",
           )}
         >
           Krishi

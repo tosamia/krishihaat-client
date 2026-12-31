@@ -82,7 +82,7 @@ export function PlatformStatus({ tone = "light", className }: PlatformStatusProp
         )}
         <span className={cn("relative inline-flex size-2.5 rounded-full", dotClass)} />
       </span>
-      <span className={onDark ? "text-brand-cream/75" : "text-brand-muted"}>{COPY[status]}</span>
+      <span className={onDark ? "text-brand-paper/75" : "text-brand-muted"}>{COPY[status]}</span>
     </div>
   );
 }

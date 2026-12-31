@@ -67,7 +67,42 @@
   --sidebar-ring: var(--brand-leaf);
 }
 
+.dark {
+  color-scheme: dark;
+  --heading: var(--brand-ink);
+  --brand-cream: #101e18;
+  --brand-cream-deep: #21382e;
+  --brand-white: #192c24;
+  --brand-ink: #f5f4e9;
+  --brand-muted: #b6c8bd;
+  --brand-line: #354d41;
+  --brand-line-strong: #537060;
+  --brand-leaf: #94bf74;
+  --brand-leaf-deep: #b3da91;
+  --brand-leaf-soft: #273f2d;
+  --brand-gold-soft: #42351e;
+  --brand-clay: #ffa787;
+  --brand-sky: #99c7e6;
+  --primary-foreground: #faf7ef;
+  --destructive-foreground: #101e18;
+  --secondary-foreground: var(--brand-ink);
+  --accent-foreground: var(--brand-ink);
+  --sidebar: var(--brand-white);
+  --chart-1: #b3da91;
+}
+
+/* Keep forest banners and their cream lettering fixed across themes. */
+@layer utilities {
+  .dark :is(.text-brand-forest, .text-brand-forest-deep, .hover\:text-brand-forest:hover, .hover\:text-brand-forest-deep:hover) {
+    color: var(--brand-ink);
+  }
+  .dark .bg-brand-gold.text-brand-forest,
+  .dark .bg-brand-gold.text-brand-forest:hover { color: #163d28; }
+}
+
 @theme inline {
+  --color-white: var(--brand-white);
+  --color-brand-paper: #faf7ef;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -166,7 +201,7 @@
     font-family: var(--font-display);
     font-optical-sizing: auto;
     letter-spacing: -0.025em;
-    color: var(--brand-forest);
+    color: var(--heading, var(--brand-forest));
   }
 
   ::selection {

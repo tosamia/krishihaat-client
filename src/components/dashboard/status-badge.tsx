@@ -4,9 +4,9 @@ export type StatusTone = "green" | "forest" | "gold" | "blue" | "clay" | "neutra
 
 const TONE_CLASSES: Record<StatusTone, string> = {
   green: "bg-brand-leaf-soft text-brand-leaf-deep ring-brand-leaf/25",
-  forest: "bg-brand-forest text-brand-cream ring-brand-forest/20",
+  forest: "bg-brand-forest text-brand-paper ring-brand-forest/20",
   gold: "bg-brand-gold-soft text-brand-forest ring-brand-gold/60",
-  blue: "bg-[#e8f0f5] text-brand-sky ring-brand-sky/25",
+  blue: "bg-[#e8f0f5] dark:bg-brand-sky/15 text-brand-sky ring-brand-sky/25",
   clay: "bg-brand-clay/10 text-brand-clay ring-brand-clay/25",
   neutral: "bg-brand-cream-deep text-brand-muted ring-brand-line-strong",
 };

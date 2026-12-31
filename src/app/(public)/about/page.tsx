@@ -136,7 +136,7 @@ export default function AboutPage() {
                 aria-hidden
                 className="absolute inset-0 bg-gradient-to-t from-brand-forest-deep/75 via-brand-forest-deep/5 to-transparent"
               />
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-brand-forest-deep/55 px-4 py-3 text-brand-cream backdrop-blur-md sm:inset-x-5 sm:bottom-5">
+              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-brand-forest-deep/55 px-4 py-3 text-brand-paper backdrop-blur-md sm:inset-x-5 sm:bottom-5">
                 <p className="text-[0.62rem] font-semibold tracking-[0.18em] text-brand-gold uppercase">
                   Why we exist
                 </p>
@@ -249,7 +249,7 @@ export default function AboutPage() {
                   className="object-cover"
                 />
                 <div aria-hidden className="photo-vignette absolute inset-0" />
-                <p className="absolute inset-x-5 bottom-5 font-display text-[1.35rem] leading-snug font-medium text-brand-cream">
+                <p className="absolute inset-x-5 bottom-5 font-display text-[1.35rem] leading-snug font-medium text-brand-paper">
                   A fair price for the harvest, a fair promise to the kitchen.
                 </p>
               </div>
@@ -309,15 +309,15 @@ export default function AboutPage() {
       <section className="pb-20 sm:pb-28">
         <Container>
           <Reveal>
-            <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-brand-forest px-6 py-12 text-center text-brand-cream shadow-lift sm:px-10 sm:py-16">
+            <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-brand-forest px-6 py-12 text-center text-brand-paper shadow-lift sm:px-10 sm:py-16">
               <div aria-hidden className="field-dots absolute inset-0 opacity-20" />
               <div aria-hidden className="tilled-rows absolute inset-0 opacity-70" />
               <div className="relative mx-auto max-w-2xl">
                 <span className="eyebrow eyebrow-on-dark justify-center">Join the harvest</span>
-                <h2 className="mt-4 font-display text-[2rem] leading-[1.08] font-semibold tracking-[-0.03em] text-brand-cream sm:text-[2.5rem]">
+                <h2 className="mt-4 font-display text-[2rem] leading-[1.08] font-semibold tracking-[-0.03em] text-brand-paper sm:text-[2.5rem]">
                   Ready to reserve this season&rsquo;s harvest?
                 </h2>
-                <p className="mx-auto mt-4 max-w-lg text-[0.96rem] leading-[1.75] text-brand-cream/75">
+                <p className="mx-auto mt-4 max-w-lg text-[0.96rem] leading-[1.75] text-brand-paper/75">
                   Browse open batches from verified farmer groups, or register your farm and sell
                   your next harvest before it is picked.
                 </p>
@@ -332,7 +332,7 @@ export default function AboutPage() {
                     asChild
                     size="lg"
                     variant="ghost"
-                    className="rounded-full px-5 text-brand-cream hover:bg-white/10 hover:text-brand-cream"
+                    className="rounded-full px-5 text-brand-paper hover:bg-white/10 hover:text-brand-paper"
                   >
                     <Link href="/register">Create an account</Link>
                   </Button>

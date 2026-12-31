@@ -149,14 +149,14 @@ export default function OperatorAddBatchPage() {
             </p>
           </section>
 
-          <section className="rounded-[1.75rem] border border-brand-leaf/25 bg-brand-forest p-5 text-brand-cream shadow-soft">
+          <section className="rounded-[1.75rem] border border-brand-leaf/25 bg-brand-forest p-5 text-brand-paper shadow-soft">
             <div className="flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center rounded-xl bg-brand-gold text-brand-forest">
                 <ShieldCheck className="size-4" aria-hidden />
               </span>
-              <h2 className="font-display text-lg font-semibold text-brand-cream">Good to know</h2>
+              <h2 className="font-display text-lg font-semibold text-brand-paper">Good to know</h2>
             </div>
-            <ul className="mt-4 space-y-3 text-xs leading-relaxed text-brand-cream/80">
+            <ul className="mt-4 space-y-3 text-xs leading-relaxed text-brand-paper/80">
               <li className="flex gap-2">
                 <Info className="mt-0.5 size-3.5 shrink-0 text-brand-gold" aria-hidden />
                 The batch opens with available kg equal to total kg; stock only decreases after a

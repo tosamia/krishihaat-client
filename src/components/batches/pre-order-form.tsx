@@ -527,14 +527,14 @@ function PreOrderFields({
       data-testid="pre-order-form-card"
       className="overflow-hidden rounded-[1.9rem] border border-brand-leaf/30 bg-white shadow-lift"
     >
-      <div className="relative overflow-hidden bg-brand-forest px-5 pt-5 pb-6 text-brand-cream sm:px-6">
+      <div className="relative overflow-hidden bg-brand-forest px-5 pt-5 pb-6 text-brand-paper sm:px-6">
         <div aria-hidden className="field-dots absolute inset-0 opacity-25" />
         <div className="relative">
           <span className="eyebrow eyebrow-on-dark">Pre-order</span>
-          <h2 className="mt-2 font-display text-[1.65rem] leading-[1.1] font-semibold text-brand-cream">
+          <h2 className="mt-2 font-display text-[1.65rem] leading-[1.1] font-semibold text-brand-paper">
             Reserve your kilograms
           </h2>
-          <p className="mt-2 text-[0.83rem] leading-relaxed text-brand-cream/75">
+          <p className="mt-2 text-[0.83rem] leading-relaxed text-brand-paper/75">
             Placing a pre-order saves a pending order with your delivery details. Online payment
             through SSLCommerz checkout is completed in the next step.
           </p>
@@ -542,10 +542,10 @@ function PreOrderFields({
             <span className="rounded-full border border-brand-gold/30 bg-brand-gold/10 px-3 py-1">
               {formatBdt(pricePerKg)} / kg
             </span>
-            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-brand-cream/85">
+            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-brand-paper/85">
               Min {formatKg(minOrderKg)}
             </span>
-            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-brand-cream/85">
+            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-brand-paper/85">
               {formatKg(availableKg)} available
             </span>
           </div>

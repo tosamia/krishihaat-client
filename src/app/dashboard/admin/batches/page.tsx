@@ -107,7 +107,7 @@ export default function AdminBatchesPage() {
               className={cn(
                 "inline-flex h-9 cursor-pointer items-center rounded-full border px-4 text-xs font-semibold transition-colors",
                 isActive
-                  ? "border-brand-forest bg-brand-forest text-brand-cream shadow-soft"
+                  ? "border-brand-forest bg-brand-forest text-brand-paper shadow-soft"
                   : "border-brand-line-strong bg-white text-brand-forest hover:border-brand-leaf/50 hover:bg-brand-leaf-soft/60",
               )}
             >

@@ -655,7 +655,7 @@ function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) 
               className={cn(
                 "inline-flex size-10 cursor-pointer items-center justify-center rounded-full border text-sm font-semibold transition-colors",
                 item === currentPage
-                  ? "border-brand-forest bg-brand-forest text-brand-cream shadow-soft"
+                  ? "border-brand-forest bg-brand-forest text-brand-paper shadow-soft"
                   : "border-brand-line-strong bg-white text-brand-forest hover:border-brand-leaf/50 hover:bg-brand-leaf-soft/60",
               )}
             >

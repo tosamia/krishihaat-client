@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -162,7 +163,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             className={cn(
               "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
               isActive(item.href)
-                ? "bg-brand-forest text-brand-cream shadow-soft"
+                ? "bg-brand-forest text-brand-paper shadow-soft"
                 : "text-brand-forest/80 hover:bg-brand-leaf-soft/70 hover:text-brand-forest",
               collapsed && "justify-center px-2",
             )}
@@ -182,7 +183,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           className={cn(
             "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
             pathname === "/dashboard/profile"
-              ? "bg-brand-forest text-brand-cream shadow-soft"
+              ? "bg-brand-forest text-brand-paper shadow-soft"
               : "text-brand-forest/80 hover:bg-brand-leaf-soft/70 hover:text-brand-forest",
             collapsed && "justify-center px-2",
           )}
@@ -251,7 +252,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-[4.5rem] items-center justify-between gap-3 border-b border-brand-line bg-brand-cream/90 px-4 backdrop-blur-xl sm:px-6">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -273,6 +274,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle />
             <Link
               href="/"
               className="hidden items-center gap-1.5 rounded-full border border-brand-line-strong bg-white px-3 py-1.5 text-xs font-semibold text-brand-forest transition-colors hover:border-brand-leaf/50 sm:inline-flex"

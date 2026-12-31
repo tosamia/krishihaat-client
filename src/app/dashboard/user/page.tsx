@@ -106,7 +106,7 @@ export default function UserDashboardPage() {
             </Link>
             <Link
               href="/batches"
-              className="group rounded-[1.5rem] border border-brand-leaf/30 bg-brand-forest p-5 text-brand-cream shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-forest-deep hover:shadow-card"
+              className="group rounded-[1.5rem] border border-brand-leaf/30 bg-brand-forest p-5 text-brand-paper shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-forest-deep hover:shadow-card"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="flex size-10 items-center justify-center rounded-2xl bg-brand-gold text-brand-forest">
@@ -114,8 +114,8 @@ export default function UserDashboardPage() {
                 </span>
                 <ArrowUpRight className="size-4 text-brand-gold transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
               </div>
-              <p className="mt-4 font-display text-lg font-semibold text-brand-cream">Reserve this season&apos;s harvest</p>
-              <p className="mt-1 text-xs leading-relaxed text-brand-cream/75">
+              <p className="mt-4 font-display text-lg font-semibold text-brand-paper">Reserve this season&apos;s harvest</p>
+              <p className="mt-1 text-xs leading-relaxed text-brand-paper/75">
                 Browse open harvest batches straight from verified farmer groups.
               </p>
             </Link>

@@ -144,10 +144,10 @@ export default function AdminDashboardPage() {
                         layout="vertical"
                         margin={{ top: 4, right: 20, bottom: 4, left: 8 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e6e1d5" />
+                        <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--brand-line)" />
                         <XAxis
                           type="number"
-                          tick={{ fontSize: 11, fill: "#66736a" }}
+                          tick={{ fontSize: 11, fill: "var(--brand-muted)" }}
                           tickLine={false}
                           axisLine={false}
                           tickFormatter={(value) => compactNumber(Number(value))}
@@ -156,7 +156,7 @@ export default function AdminDashboardPage() {
                           type="category"
                           dataKey="category"
                           width={92}
-                          tick={{ fontSize: 11, fill: "#163d28" }}
+                          tick={{ fontSize: 11, fill: "var(--heading, var(--brand-forest))" }}
                           tickLine={false}
                           axisLine={false}
                         />
@@ -164,9 +164,10 @@ export default function AdminDashboardPage() {
                           cursor={{ fill: "rgba(101, 148, 71, 0.08)" }}
                           contentStyle={{
                             borderRadius: 14,
-                            borderColor: "#e6e1d5",
+                            borderColor: "var(--brand-line)",
+                            backgroundColor: "var(--card)",
                             fontSize: 12,
-                            color: "#163d28",
+                            color: "var(--heading, var(--brand-forest))",
                           }}
                           formatter={(value) => [formatBdt(Number(value)), "Valid revenue"]}
                         />
@@ -222,16 +223,16 @@ export default function AdminDashboardPage() {
                   >
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={ordersByMonth} margin={{ top: 8, right: 12, bottom: 4, left: -16 }}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e6e1d5" />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--brand-line)" />
                         <XAxis
                           dataKey="month"
-                          tick={{ fontSize: 11, fill: "#66736a" }}
+                          tick={{ fontSize: 11, fill: "var(--brand-muted)" }}
                           tickLine={false}
                           axisLine={false}
                         />
                         <YAxis
                           allowDecimals={false}
-                          tick={{ fontSize: 11, fill: "#66736a" }}
+                          tick={{ fontSize: 11, fill: "var(--brand-muted)" }}
                           tickLine={false}
                           axisLine={false}
                         />
@@ -239,9 +240,10 @@ export default function AdminDashboardPage() {
                           cursor={{ fill: "rgba(22, 61, 40, 0.06)" }}
                           contentStyle={{
                             borderRadius: 14,
-                            borderColor: "#e6e1d5",
+                            borderColor: "var(--brand-line)",
+                            backgroundColor: "var(--card)",
                             fontSize: 12,
-                            color: "#163d28",
+                            color: "var(--heading, var(--brand-forest))",
                           }}
                           formatter={(value, name) => [
                             Number(value).toLocaleString("en-US"),
@@ -251,7 +253,7 @@ export default function AdminDashboardPage() {
                         <Bar
                           dataKey="orders"
                           name="Orders"
-                          fill="#163d28"
+                          fill="var(--heading, var(--brand-forest))"
                           radius={[8, 8, 0, 0]}
                           barSize={30}
                           isAnimationActive={false}

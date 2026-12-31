@@ -305,7 +305,7 @@ export function BatchDetail() {
                 Open for pre-order
               </Badge>
             ) : (
-              <Badge className="bg-brand-forest-deep/85 text-brand-cream">
+              <Badge className="bg-brand-forest-deep/85 text-brand-paper">
                 {STATUS_COPY[batch.status]}
               </Badge>
             )}
@@ -351,7 +351,7 @@ export function BatchDetail() {
                   aria-hidden
                   className="absolute inset-0 bg-gradient-to-t from-brand-forest-deep/80 via-brand-forest-deep/10 to-transparent"
                 />
-                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-3 text-brand-cream sm:inset-x-6 sm:bottom-5">
+                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-3 text-brand-paper sm:inset-x-6 sm:bottom-5">
                   <div>
                     <p className="text-[0.64rem] font-semibold tracking-[0.16em] text-brand-gold uppercase">
                       {batch.cropName}
@@ -360,7 +360,7 @@ export function BatchDetail() {
                       {farmLabel}
                     </p>
                   </div>
-                  <span className="rounded-full border border-white/20 bg-brand-forest-deep/50 px-3.5 py-1.5 text-[0.72rem] font-semibold text-brand-cream backdrop-blur-sm">
+                  <span className="rounded-full border border-white/20 bg-brand-forest-deep/50 px-3.5 py-1.5 text-[0.72rem] font-semibold text-brand-paper backdrop-blur-sm">
                     {soldOut ? "Sold out" : `${formatKg(batch.availableKg)} available`}
                   </span>
                 </div>

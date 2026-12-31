@@ -29,7 +29,7 @@ export function HowItWorksSection() {
                   className="object-cover"
                 />
                 <div aria-hidden className="photo-vignette absolute inset-0" />
-                <div className="absolute inset-x-5 bottom-5 text-brand-cream sm:inset-x-6 sm:bottom-6">
+                <div className="absolute inset-x-5 bottom-5 text-brand-paper sm:inset-x-6 sm:bottom-6">
                   <span className="eyebrow eyebrow-on-dark">The harvest window</span>
                   <p className="mt-2.5 max-w-xs font-display text-[1.7rem] leading-[1.12] font-medium">
                     Sown with intent. Picked for you.

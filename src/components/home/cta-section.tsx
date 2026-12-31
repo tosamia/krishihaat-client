@@ -19,7 +19,7 @@ export function CtaSection() {
     <section id="join" className="scroll-mt-24 pt-2 pb-20 sm:pb-28">
       <Container>
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-brand-forest text-brand-cream shadow-lift">
+          <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-brand-forest text-brand-paper shadow-lift">
             <Image
               src="/images/wheat-harvest.jpg"
               alt=""
@@ -37,10 +37,10 @@ export function CtaSection() {
             <div className="relative grid gap-10 px-6 py-12 sm:px-10 sm:py-16 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-12 lg:px-14 lg:py-20">
               <div>
                 <span className="eyebrow eyebrow-on-dark">Join the harvest</span>
-                <h2 className="mt-4 max-w-xl font-display text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.03em] text-brand-cream sm:text-[2.6rem] lg:text-[2.95rem]">
+                <h2 className="mt-4 max-w-xl font-display text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.03em] text-brand-paper sm:text-[2.6rem] lg:text-[2.95rem]">
                   Reserve your share of the season.
                 </h2>
-                <p className="mt-4 max-w-lg text-[0.98rem] leading-[1.75] text-brand-cream/75">
+                <p className="mt-4 max-w-lg text-[0.98rem] leading-[1.75] text-brand-paper/75">
                   Browse open harvest batches and pre-order in minutes. Are you a farmer group?
                   Register your farm, get verified by our team and publish your next harvest
                   before it is picked.
@@ -59,7 +59,7 @@ export function CtaSection() {
                     asChild
                     size="lg"
                     variant="ghost"
-                    className="rounded-full px-5 text-brand-cream hover:bg-white/10 hover:text-brand-cream"
+                    className="rounded-full px-5 text-brand-paper hover:bg-white/10 hover:text-brand-paper"
                   >
                     <Link href="/register">Sell Your Harvest</Link>
                   </Button>
@@ -74,7 +74,7 @@ export function CtaSection() {
                   {PRE_ORDER_PROMISES.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-[0.9rem] leading-snug text-brand-cream/85"
+                      className="flex items-start gap-3 text-[0.9rem] leading-snug text-brand-paper/85"
                     >
                       <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-gold/20 text-brand-gold">
                         <Check aria-hidden className="size-3" />

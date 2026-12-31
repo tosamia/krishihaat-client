@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -99,6 +100,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+            <ThemeToggle />
           {!loading && !user && (
             <div className="hidden items-center gap-2 sm:flex">
               <Button asChild variant="ghost" size="sm" className="rounded-full px-4">

@@ -87,7 +87,7 @@ export function SeasonalCropsSection() {
               <Link
                 href={`/batches?category=${encodeURIComponent(tile.category)}`}
                 data-testid="crop-category-tile"
-                className="group relative flex h-full min-h-[11.5rem] flex-col justify-end overflow-hidden rounded-[1.75rem] border border-brand-line bg-brand-forest p-5 text-brand-cream shadow-card transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-brand-leaf/40 hover:shadow-lift"
+                className="group relative flex h-full min-h-[11.5rem] flex-col justify-end overflow-hidden rounded-[1.75rem] border border-brand-line bg-brand-forest p-5 text-brand-paper shadow-card transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-brand-leaf/40 hover:shadow-lift"
               >
                 <Image
                   src={tile.image}
@@ -100,17 +100,17 @@ export function SeasonalCropsSection() {
                   aria-hidden
                   className="absolute inset-0 bg-gradient-to-t from-brand-forest-deep/92 via-brand-forest-deep/45 to-brand-forest-deep/10"
                 />
-                <span className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full border border-white/20 bg-brand-forest-deep/45 text-brand-cream backdrop-blur-sm transition-colors duration-300 group-hover:bg-brand-gold group-hover:text-brand-forest">
+                <span className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full border border-white/20 bg-brand-forest-deep/45 text-brand-paper backdrop-blur-sm transition-colors duration-300 group-hover:bg-brand-gold group-hover:text-brand-forest">
                   <ArrowUpRight aria-hidden className="size-4" />
                 </span>
                 <div className="relative">
                   <p className="text-[0.64rem] font-semibold tracking-[0.16em] text-brand-gold uppercase">
                     {tile.category}
                   </p>
-                  <h3 className="mt-1.5 font-display text-[1.5rem] leading-tight font-semibold text-brand-cream">
+                  <h3 className="mt-1.5 font-display text-[1.5rem] leading-tight font-semibold text-brand-paper">
                     {tile.title}
                   </h3>
-                  <p className="mt-1.5 text-[0.8rem] leading-relaxed text-brand-cream/75">
+                  <p className="mt-1.5 text-[0.8rem] leading-relaxed text-brand-paper/75">
                     {tile.examples}
                   </p>
                 </div>
