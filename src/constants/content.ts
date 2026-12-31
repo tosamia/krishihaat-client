@@ -49,28 +49,35 @@ export interface Step {
   description: string;
 }
 
-/** The pre-order loop in three steps. */
+/** The official KrishiHaat pre-order loop in four steps. */
 export const HOW_IT_WORKS_STEPS: readonly Step[] = [
   {
     number: "01",
     icon: Sprout,
-    title: "A farmer opens a harvest batch",
+    title: "Choose a Harvest",
     description:
-      "They name the crop, the quantity they expect to harvest, the price and the last date to pre-order. The window opens before the harvest, never after.",
+      "Browse open harvest batches from verified farmer groups and pick the crop, farm and harvest date that fits your table.",
   },
   {
     number: "02",
-    icon: CalendarClock,
-    title: "Your family pre-orders before the deadline",
+    icon: PackageCheck,
+    title: "Pre-order in kg",
     description:
-      "Browse open batches by crop and season, reserve exactly what you need, and lock today's price. Stock is reserved for you the moment you order.",
+      "Choose your quantity in kilograms (at least the batch minimum), enter your delivery details and see the full price before you pay.",
   },
   {
     number: "03",
-    icon: Truck,
-    title: "We harvest, pack and bring it home",
+    icon: ShieldCheck,
+    title: "Pay Securely",
     description:
-      "Farmers harvest against confirmed orders, pack them fresh and hand them over for delivery. Track every step from field to doorstep.",
+      "Pay the full order amount in BDT through SSLCommerz sandbox. The server validates the payment before confirming your order.",
+  },
+  {
+    number: "04",
+    icon: Truck,
+    title: "Get It Delivered After Harvest",
+    description:
+      "The operator harvests, dispatches and delivers your produce; every confirmed order follows the batch status from field to doorstep.",
   },
 ];
 

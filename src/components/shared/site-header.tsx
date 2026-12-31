@@ -1,20 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SITE_CONFIG } from "@/constants/site";
+import { useAuth } from "@/components/providers/auth-provider";
+import {
+  ROLE_LABELS,
+  dashboardPathForRole,
+} from "@/lib/auth/types";
 import { HARVEST_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
 import { Logo } from "./logo";
+import { UserAvatar } from "./user-avatar";
 
-/** Sticky translucent header with an animated mobile navigation sheet. */
+/** Sticky session-aware header with active route highlighting and mobile sheet. */
 export function SiteHeader() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { user, loading, logout } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -23,7 +37,35 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onClick = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
   const solid = scrolled || open;
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
+  const handleLogout = async () => {
+    await logout();
+    setMenuOpen(false);
+    setOpen(false);
+    toast.success("Logged out successfully");
+    router.push("/login");
+  };
 
   return (
     <header
@@ -42,7 +84,14 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-brand-forest/80 transition-colors hover:bg-brand-leaf-soft/70 hover:text-brand-forest xl:px-4"
+              onClick={() => setOpen(false)}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={cn(
+                "rounded-full px-3.5 py-2 text-sm font-medium transition-colors xl:px-4",
+                isActive(item.href)
+                  ? "bg-brand-leaf-soft text-brand-forest-deep"
+                  : "text-brand-forest/80 hover:bg-brand-leaf-soft/70 hover:text-brand-forest",
+              )}
             >
               {item.label}
             </Link>
@@ -50,12 +99,80 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild size="sm" className="hidden rounded-full px-4 sm:inline-flex">
-            <Link href="/#join">
-              Join the first harvest
-              <ArrowUpRight aria-hidden />
-            </Link>
-          </Button>
+          {!loading && !user && (
+            <div className="hidden items-center gap-2 sm:flex">
+              <Button asChild variant="ghost" size="sm" className="rounded-full px-4">
+                <Link href="/login">Login</Link>
+              </Button>
+              <Button asChild size="sm" className="rounded-full px-4">
+                <Link href="/register">Register</Link>
+              </Button>
+            </div>
+          )}
+
+          {user && (
+            <div className="relative hidden sm:block" ref={menuRef}>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((value) => !value)}
+                aria-haspopup="menu"
+                aria-expanded={menuOpen}
+                aria-label="Open account menu"
+                className="flex cursor-pointer items-center gap-2 rounded-full border border-brand-line-strong bg-white/80 py-1 pr-2.5 pl-1 transition-colors hover:border-brand-leaf/50"
+              >
+                <UserAvatar name={user.name} image={user.image} size="sm" />
+                <span className="max-w-[7.5rem] truncate text-sm font-semibold text-brand-forest">
+                  {user.name}
+                </span>
+                <ChevronDown
+                  className={cn("size-4 text-brand-muted transition-transform", menuOpen && "rotate-180")}
+                  aria-hidden
+                />
+              </button>
+
+              <AnimatePresence>
+                {menuOpen && (
+                  <motion.div
+                    role="menu"
+                    initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                    transition={{ duration: 0.16, ease: HARVEST_EASE }}
+                    className="absolute right-0 mt-2 w-64 overflow-hidden rounded-2xl border border-brand-line bg-white p-2 shadow-lift"
+                  >
+                    <div className="rounded-xl bg-brand-cream/70 px-3 py-3">
+                      <p className="truncate text-sm font-semibold text-brand-forest">{user.name}</p>
+                      <p className="truncate text-xs text-brand-muted">{user.email}</p>
+                      <Badge variant="leaf" className="mt-2">
+                        {ROLE_LABELS[user.role]}
+                      </Badge>
+                    </div>
+                    <div className="mt-1.5 flex flex-col">
+                      <Link
+                        href={dashboardPathForRole(user.role)}
+                        role="menuitem"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-brand-forest transition-colors hover:bg-brand-leaf-soft/70"
+                      >
+                        <LayoutDashboard className="size-4" aria-hidden />
+                        Dashboard
+                      </Link>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={handleLogout}
+                        className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-brand-clay transition-colors hover:bg-brand-clay/10"
+                      >
+                        <LogOut className="size-4" aria-hidden />
+                        Logout
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
+
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
@@ -86,17 +203,64 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-2xl px-4 py-3 text-[0.95rem] font-medium text-brand-forest transition-colors hover:bg-brand-leaf-soft/70"
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={cn(
+                    "rounded-2xl px-4 py-3 text-[0.95rem] font-medium transition-colors",
+                    isActive(item.href)
+                      ? "bg-brand-leaf-soft text-brand-forest-deep"
+                      : "text-brand-forest hover:bg-brand-leaf-soft/70",
+                  )}
                 >
                   {item.label}
                 </Link>
               ))}
-              <Button asChild className="mt-3 rounded-full">
-                <Link href="/#join" onClick={() => setOpen(false)}>
-                  Join the first harvest
-                  <ArrowUpRight aria-hidden />
-                </Link>
-              </Button>
+
+              {user ? (
+                <div className="mt-3 rounded-2xl border border-brand-line bg-white p-4">
+                  <div className="flex items-center gap-3">
+                    <UserAvatar name={user.name} image={user.image} size="md" />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-brand-forest">{user.name}</p>
+                      <Badge variant="leaf" className="mt-1">
+                        {ROLE_LABELS[user.role]}
+                      </Badge>
+                    </div>
+                  </div>
+                  <div className="mt-3 flex flex-col gap-2">
+                    <Button asChild className="w-full rounded-full">
+                      <Link
+                        href={dashboardPathForRole(user.role)}
+                        onClick={() => setOpen(false)}
+                      >
+                        <LayoutDashboard aria-hidden />
+                        Go to Dashboard
+                      </Link>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full rounded-full text-brand-clay"
+                      onClick={handleLogout}
+                    >
+                      <LogOut aria-hidden />
+                      Logout
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <div className="mt-3 flex flex-col gap-2">
+                  <Button asChild variant="outline" className="w-full rounded-full">
+                    <Link href="/login" onClick={() => setOpen(false)}>
+                      Login
+                    </Link>
+                  </Button>
+                  <Button asChild className="w-full rounded-full">
+                    <Link href="/register" onClick={() => setOpen(false)}>
+                      Register
+                    </Link>
+                  </Button>
+                </div>
+              )}
             </Container>
           </motion.nav>
         )}

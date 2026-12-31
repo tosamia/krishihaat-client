@@ -9,18 +9,27 @@ export const SITE_CONFIG = {
   currencySymbol: "৳",
   launchedYear: 2026,
   nav: [
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "Built for trust", href: "/#built-for-trust" },
-    { label: "For families", href: "/#for-families" },
-    { label: "For farmers", href: "/#for-farmers" },
+    { label: "Home", href: "/" },
+    { label: "Harvest Batches", href: "/batches" },
+    { label: "About", href: "/about" },
   ],
   footerExplore: [
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "Built for trust", href: "/#built-for-trust" },
-    { label: "For families", href: "/#for-families" },
-    { label: "For farmers", href: "/#for-farmers" },
+    { label: "Home", href: "/" },
+    { label: "Harvest Batches", href: "/batches" },
+    { label: "About", href: "/about" },
+    { label: "Login", href: "/login" },
+    { label: "Register", href: "/register" },
   ],
-  socials: [] as { label: string; href: string }[],
+  contact: {
+    email: "hello@krishihaat.example",
+    phone: "+880 1700-000000",
+    address: "KrishiHaat, Dhaka, Bangladesh",
+  },
+  socials: [
+    { label: "X", href: "https://x.com/" },
+    { label: "Facebook", href: "https://facebook.com/" },
+    { label: "Instagram", href: "https://instagram.com/" },
+  ],
 } as const;
 
 export type SiteNavItem = (typeof SITE_CONFIG.nav)[number];

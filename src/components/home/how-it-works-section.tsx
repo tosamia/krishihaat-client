@@ -4,7 +4,7 @@ import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { HOW_IT_WORKS_STEPS } from "@/constants/content";
 
-/** The pre-order loop explained in three steps, paired with a field photo. */
+/** The official pre-order loop in four steps, paired with a field photo. */
 export function HowItWorksSection() {
   return (
     <section id="how-it-works" className="relative py-20 sm:py-28">
@@ -13,8 +13,8 @@ export function HowItWorksSection() {
           <Reveal>
             <SectionHeading
               eyebrow="How it works"
-              title="Three steps from soil to supper."
-              description="No auctions, no mystery middlemen. Just a clear promise between the person who grows your food and the people who eat it."
+              title="Four steps from soil to supper."
+              description="No auctions, no mystery middlemen. Just a clear promise between the farmer group that grows your food and the people who eat it."
             />
           </Reveal>
 
@@ -42,8 +42,8 @@ export function HowItWorksSection() {
           <Reveal delay={0.18}>
             <p className="mt-5 flex items-start gap-2.5 text-[0.82rem] leading-relaxed text-brand-muted">
               <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-gold" />
-              Every batch has an opening time, a pre-order deadline and a planned harvest date.
-              When the deadline passes, the window closes — no quiet overselling.
+              Every batch has a planned harvest date, a minimum order and a fixed price per kg.
+              Stock only goes down after a validated payment — never oversold.
             </p>
           </Reveal>
         </div>

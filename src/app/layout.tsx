@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import { SiteFooter } from "@/components/shared/site-footer";
-import { SiteHeader } from "@/components/shared/site-header";
+import { AuthProvider } from "@/components/providers/auth-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { SITE_CONFIG } from "@/constants/site";
 import "./globals.css";
@@ -22,7 +21,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: {
     default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
-    template: `%s · ${SITE_CONFIG.name}`,
+    template: `%s — ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
   applicationName: SITE_CONFIG.name,
@@ -82,12 +81,12 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <SiteHeader />
-          <main id="main-content" className="flex flex-1 flex-col">
-            {children}
-          </main>
-          <SiteFooter />
-          <Toaster position="top-right" richColors closeButton />
+          <AuthProvider>
+            <main id="main-content" className="flex flex-1 flex-col">
+              {children}
+            </main>
+            <Toaster position="top-right" richColors closeButton />
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
