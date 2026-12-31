@@ -3,14 +3,15 @@
 import { useCallback, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
+import { Download, ShoppingBag } from "lucide-react";
 import { EmptyState, ErrorState, TableSkeleton } from "@/components/dashboard/states";
 import { OrderStatusBadge, PaymentStatusBadge } from "@/components/dashboard/status-badge";
 import { MobileList, TableWrap, Td, Th } from "@/components/dashboard/table-shell";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/providers/auth-provider";
 import { resolveOrderImage } from "@/lib/crop-images";
-import { getMyOrders } from "@/lib/api/dashboard";
+import { downloadInvoice, getMyOrders } from "@/lib/api/dashboard";
 import { formatBdt, formatHarvestDate, formatKg } from "@/lib/format";
 import { useResource } from "@/hooks/use-resource";
 import type { Order } from "@/types/api";
@@ -25,6 +26,37 @@ const ORDER_FILTERS = [
   { value: "cancelled", label: "Cancelled" },
   { value: "failed", label: "Failed" },
 ] as const;
+
+function InvoiceButton({ order }: { order: Order }) {
+  const { token } = useAuth();
+  const [busy, setBusy] = useState(false);
+  if (!token || order.paymentStatus !== "paid" ||
+      !["confirmed", "dispatched", "delivered"].includes(order.status)) return null;
+
+  return (
+    <Button
+      variant="link"
+      size="xs"
+      className="flex px-0"
+      disabled={busy}
+      aria-label={`Download PDF invoice for ${order.batchTitle}`}
+      onClick={async () => {
+        setBusy(true);
+        try {
+          await downloadInvoice(token, order.id);
+          toast.success("Invoice download started");
+        } catch {
+          toast.error("Invoice unavailable. Refresh your orders and try again.");
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      <Download aria-hidden />
+      {busy ? "Preparing..." : "Invoice PDF"}
+    </Button>
+  );
+}
 
 function Thumbnail({ order }: { order: Order }) {
   return (
@@ -87,7 +119,7 @@ export default function UserOrdersPage() {
               className={cn(
                 "inline-flex h-9 cursor-pointer items-center rounded-full border px-4 text-xs font-semibold transition-colors",
                 isActive
-                  ? "border-brand-forest bg-brand-forest text-brand-cream shadow-soft"
+                  ? "border-brand-forest bg-brand-forest text-brand-paper shadow-soft"
                   : "border-brand-line-strong bg-white text-brand-forest hover:border-brand-leaf/50 hover:bg-brand-leaf-soft/60",
               )}
             >
@@ -167,6 +199,7 @@ export default function UserOrdersPage() {
                   </Td>
                   <Td>
                     <PaymentStatusBadge status={order.paymentStatus} />
+                    <InvoiceButton order={order} />
                   </Td>
                 </tr>
               ))}
@@ -192,6 +225,7 @@ export default function UserOrdersPage() {
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <OrderStatusBadge status={order.status} />
                   <PaymentStatusBadge status={order.paymentStatus} />
+                  <InvoiceButton order={order} />
                 </div>
                 <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-brand-line pt-3 text-sm">
                   <div>

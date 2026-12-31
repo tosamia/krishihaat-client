@@ -4,6 +4,10 @@ Web client for **KrishiHaat** — Assignment 10, Category 0008, Farm-to-Home Har
 
 Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + shadcn/ui conventions + Framer Motion + Lucide + React Hook Form + Zod + Sonner + Recharts + BetterAuth client.
 
+## Appearance and invoices
+
+Use the sun or moon button in either header to switch themes. The browser remembers your preference across the site and all dashboards. Buyers can download verified paid invoices from My Orders.
+
 ## Phase 06 status — Gemini AI Harvest Assistant
 
 - **Route & access:** `/ai-assistant` (static route shell) renders the client `HarvestAssistant` component. It is linked from the public navbar and footer (**AI Assistant**) and from the buyer dashboard menu (**AI Assistant**). Signed-out visitors see a sign-in gate with **Sign in to ask** / **Create buyer account** links and no composer; operators/admins see a "Haat Mitra is for buyer accounts" gate. The browser only calls `POST /api/ai/harvest-assistant` with the buyer JWT — Gemini is never called from the client and no AI secret exists in `NEXT_PUBLIC_*`.
@@ -24,7 +28,7 @@ Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + shadcn/ui con
 
 ## Phase 04 status (public website + all three dashboards complete)
 
-Implemented and verified against the real Phase 03 server APIs (pre-Phase 05 checkout hand-off described below was replaced by the Phase 05 flow above).
+Implemented and verified against the real Phase 03 server APIs.
 
 ### Role dashboards (buyer, operator, admin)
 
@@ -41,9 +45,8 @@ All dashboard placeholder panels and mock data have been removed. Every figure s
 - **Homepage (`/`)**: official hero with **Browse Harvests** (`/batches`) and **Sell Your Harvest** (`/register`) buttons, Motion animation, trust strip, and a live **Latest harvests** section that loads the 6 newest open batches with stock remaining from `GET /api/batches/latest` (skeleton, error, empty and retry states). Followed by the official 4-step workflow, an extra **Crops in season** section (6 category tiles linking to `/batches?category=...`), audience panels, platform pillars and closing CTA.
 - **Marketplace (`/batches`)**: server-side search (batch title or crop name), category and district filters, sort (`Harvest date soonest`, `Price: low to high`, `Price: high to low`), 9 batches per page with numbered pages and Previous/Next. All state lives in the URL so it survives reload and deep links; search is debounced and every query change resets to page 1. Responsive 3/2/1 equal-height card grid with skeleton, error, no-results and clear-filters states.
 - **Batch detail (`/batches/[id]`)**: photograph, harvest facts, live inventory progress, verified operator summary, breadcrumb and Not Found / error states. The pre-order panel applies availability gates (sold out, harvest date passed, dispatched/delivered/cancelled) and role gates (guests get login/register with `?next=/batches/[id]`; operator/admin accounts are told pre-orders are buyer-only). Buyers get a real form: read-only name/email, editable phone, 64-district delivery dropdown, address and whole-kilogram quantity with quick Min/Half/Max chips, live `quantity × pricePerKg + deliveryCharge` BDT summary, client validation and server field-error mapping. Submitting calls `POST /api/orders` and hands the created **pending / unpaid** order to `CheckoutPanel`.
-- **Checkout hand-off UI**: shows the order summary, credentials and pending/unpaid status with an honestly disabled “Pay with SSLCommerz — coming soon” button. It never simulates payment success; SSLCommerz sandbox payment and the atomic stock decrement arrive in Phase 05.
+- Buyers can start sandbox checkout and download a PDF invoice from My Orders after payment verification.
 - **About (`/about`)** rewritten with the farm-to-home story, 4-step workflow, buyer/operator/admin roles, trust values, platform pillars and CTAs. **Footer** refreshed with current feature badges, quick links, six category links, contact, new X logo and live platform status. Custom 404, loading and error boundaries kept polished.
-- Auth, protected dashboard shell and profile continue to work from Phase 02; SSLCommerz payment initiation/result pages (Phase 05), Gemini AI and seed data (Phase 06) arrive in later phases.
 - **Local imagery**: six crop photos in `public/images/crops/` (sources and licences in `public/images/CREDITS.md`) are used for category tiles and as fallbacks when a batch has no uploaded photo; ImgBB-hosted images are used when present.
 
 ## Requirements

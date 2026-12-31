@@ -1,3 +1,4 @@
+import { publicEnv } from "@/lib/env";
 import { apiFetch } from "@/lib/api/client";
 import type { Batch, Order } from "@/types/api";
 import type {
@@ -252,4 +253,21 @@ export async function uploadImage(
     ...auth(token),
   });
   return response.data;
+}
+
+/** Invoices are binary, outside the JSON API envelope. */
+export async function downloadInvoice(token: string, id: string) {
+  const response = await fetch(
+    `${publicEnv.NEXT_PUBLIC_API_URL}/orders/${encodeURIComponent(id)}/invoice`,
+    { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" },
+  );
+  if (!response.ok || !response.headers.get("content-type")?.startsWith("application/pdf")) {
+    throw new Error("Invoice unavailable");
+  }
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `KrishiHaat-${id}.pdf`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
