@@ -117,6 +117,39 @@ export interface Order {
   createdAt: string;
 }
 
+/** POST /api/payments/init response data — hosted SSLCommerz sandbox checkout. */
+export interface PaymentInitResult {
+  gatewayUrl: string;
+  tranId: string;
+  amount: number;
+  currency: "BDT";
+}
+
+export type PaymentRecordStatus = "VALID" | "FAILED" | "CANCELLED";
+
+/** Serialized payment transaction returned by GET /api/payments/order/:tranId. */
+export interface PaymentSummary {
+  id: string;
+  orderId: string;
+  batchId: string;
+  tranId: string;
+  valId: string;
+  amount: number;
+  currency: "BDT";
+  status: PaymentRecordStatus;
+  cardType: string;
+  buyerEmail: string;
+  operatorEmail: string;
+  cropName: string;
+  createdAt: string;
+}
+
+/** GET /api/payments/order/:tranId response data (buyer-owned). */
+export interface PaymentResultData {
+  order: Order;
+  payment: PaymentSummary | null;
+}
+
 export interface CreateOrderInput {
   batchId: string;
   quantityKg: number;
